@@ -32,4 +32,4 @@ Ces chiffres sont provisoires : ils seront recalculés dans l'entrepôt et contr
 
 ## Données personnelles
 
-DVF contient des données personnelles. Le rapport n'affiche que des agrégats (commune, département), jamais une vente isolée, et les fichiers bruts ne sont pas publiés.
+DVF contient des données personnelles. Le rapport n'affiche que des agrégats (commune, département), jamais une vente isolée, et les fichiers bruts ne sont pas publiés. Aucune adresse, aucun nom de rue ni aucune référence cadastrale n'apparaît dans le dépôt : ces colonnes sont profilées sans exemple de valeur, puis abandonnées dès la couche de nettoyage.
