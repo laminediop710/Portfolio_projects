@@ -1,0 +1,16 @@
+# Fichiers DVF bruts et intermédiaires : jamais publiés (données personnelles)
+data/*
+!data/README.md
+
+# Ancienne version de travail (documents Word, notebooks remplacés)
+_archive_v1/
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+
+# Power BI : cache local
+*.pbix.bak
+.pbi/localSettings.json
+.pbi/cache.abf

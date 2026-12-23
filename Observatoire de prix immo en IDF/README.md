@@ -1,0 +1,35 @@
+# Observatoire des prix immobiliers en Île-de-France (DVF)
+
+Entrepôt PostgreSQL et rapport Power BI construits à partir des fichiers bruts DVF de la DGFiP. Ils montrent l'évolution des prix au m² et l'accessibilité des communes d'Île-de-France entre le 2e semestre 2021 et le 1er semestre 2026.
+
+**Client fictif** : la direction du crédit immobilier d'une banque régionale. Elle veut savoir où les prix montent ou baissent, quelles communes restent accessibles pour un ménage au revenu médian, et où un bien financé serait une garantie fragile (marché peu liquide ou prix volatils).
+
+> Projet en cours : phases 0 à 2 terminées. Ce README sera complété en phase 10 (architecture, captures, résultats, procédure de relance).
+
+## Premiers chiffres de l'exploration
+
+- 2 410 074 lignes DVF brutes en Île-de-France, regroupées en 975 499 mutations.
+- 650 993 ventes d'un seul logement retenues après les règles de gestion (66,7 % des mutations).
+- Prix médian des appartements franciliens : pic à 5 940 €/m² au 2e semestre 2022, creux à 5 421 €/m² au 2e semestre 2024, 5 667 €/m² au 1er semestre 2026.
+
+Ces chiffres sont provisoires : ils seront recalculés dans l'entrepôt et contrôlés contre les DVF géolocalisées d'Etalab (phase 8).
+
+## Organisation du dépôt
+
+| Dossier | Phase | Contenu | État |
+|---|---|---|---|
+| [`01_cadrage/`](01_cadrage/) | 0 | [Note de cadrage](01_cadrage/note_de_cadrage.md) | Fait |
+| [`02_specifications/`](02_specifications/) | 1 | [Cahier des charges](02_specifications/cahier_des_charges.md), [catalogue des KPI](02_specifications/catalogue_kpi.xlsx), [maquettes](02_specifications/maquettes/) | Fait |
+| [`03_exploration/`](03_exploration/) | 2 | [Notebook de profilage](03_exploration/profilage.ipynb), [dictionnaire de données](03_exploration/dictionnaire_donnees.xlsx) | Fait |
+| `04_architecture/` | 3 | Schéma du flux et choix techniques | À faire |
+| `05_conception/` | 4 | Modèle en étoile, règles de gestion détaillées | À faire |
+| `06_etl/` | 5 | Scripts Python de téléchargement et de chargement | À faire |
+| `07_sql/` | 5 | Transformations SQL raw → staging → dwh | À faire |
+| `08_powerbi/` | 5 | Rapport Power BI (format PBIP) | À faire |
+| `09_tests/` | 6 à 8 | Tests unitaires, d'intégration et de validation | À faire |
+| `10_recette/` | 9 | Cahier de recette | À faire |
+| `data/` | | Vide sur GitHub (voir [data/README.md](data/README.md)) | |
+
+## Données personnelles
+
+DVF contient des données personnelles. Le rapport n'affiche que des agrégats (commune, département), jamais une vente isolée, et les fichiers bruts ne sont pas publiés.
