@@ -8,7 +8,7 @@ Ce dépôt rassemble mes projets personnels. Chacun part d'une question métier 
 
 | Projet | Question métier | Outils | État |
 |---|---|---|---|
-| [Observatoire des prix immobiliers en Île-de-France](Observatoire%20de%20prix%20immo%20en%20IDF/) | Pour la direction du crédit immobilier d'une banque : où les prix montent ou baissent, quelles communes restent accessibles, et où un bien financé serait une garantie fragile | Python, SQL (PostgreSQL), Power BI | En cours : phases 0 à 2 terminées |
+| [Observatoire des prix immobiliers en Île-de-France](Observatoire%20de%20prix%20immo%20en%20IDF/) | Pour la direction du crédit immobilier d'une banque : où les prix montent ou baissent, quelles communes restent accessibles, et où un bien financé serait une garantie fragile | Python, SQL (PostgreSQL), Power BI | En cours : phases 0 à 3 terminées |
 
 ## Contact
 

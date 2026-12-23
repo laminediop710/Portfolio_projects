@@ -4,7 +4,7 @@ Entrepôt PostgreSQL et rapport Power BI construits à partir des fichiers bruts
 
 **Client fictif** : la direction du crédit immobilier d'une banque régionale. Elle veut savoir où les prix montent ou baissent, quelles communes restent accessibles pour un ménage au revenu médian, et où un bien financé serait une garantie fragile (marché peu liquide ou prix volatils).
 
-> Projet en cours : phases 0 à 2 terminées. Ce README sera complété en phase 10 (architecture, captures, résultats, procédure de relance).
+> Projet en cours : phases 0 à 3 terminées. Ce README sera complété en phase 10 (architecture, captures, résultats, procédure de relance).
 
 ## Premiers chiffres de l'exploration
 
@@ -21,7 +21,7 @@ Ces chiffres sont provisoires : ils seront recalculés dans l'entrepôt et contr
 | [`01_cadrage/`](01_cadrage/) | 0 | [Note de cadrage](01_cadrage/note_de_cadrage.md) | Fait |
 | [`02_specifications/`](02_specifications/) | 1 | [Cahier des charges](02_specifications/cahier_des_charges.md), [catalogue des KPI](02_specifications/catalogue_kpi.xlsx), [maquettes](02_specifications/maquettes/) | Fait |
 | [`03_exploration/`](03_exploration/) | 2 | [Notebook de profilage](03_exploration/profilage.ipynb), [dictionnaire de données](03_exploration/dictionnaire_donnees.xlsx) | Fait |
-| `04_architecture/` | 3 | Schéma du flux et choix techniques | À faire |
+| [`04_architecture/`](04_architecture/) | 3 | [Document d'architecture](04_architecture/architecture.md) : schéma du flux, choix techniques, organisation de la base | Fait |
 | `05_conception/` | 4 | Modèle en étoile, règles de gestion détaillées | À faire |
 | `06_etl/` | 5 | Scripts Python de téléchargement et de chargement | À faire |
 | `07_sql/` | 5 | Transformations SQL raw → staging → dwh | À faire |
