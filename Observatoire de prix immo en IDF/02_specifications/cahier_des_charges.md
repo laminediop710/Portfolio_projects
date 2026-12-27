@@ -6,11 +6,11 @@
 |---|---|
 | Projet | Observatoire des prix immobiliers (DVF) |
 | Phase | Phase 1 : spécifications fonctionnelles |
-| Document de référence | Note de cadrage, version 1.2 du 16 décembre 2026 |
+| Document de référence | Note de cadrage, version 1.3 du 27 décembre 2026 |
 | Documents associés | [Catalogue des indicateurs](catalogue_kpi.xlsx), [maquettes du rapport](maquettes/) |
 | Rédigé par | Mouhamadou Lamine Diop, Data Analyst BI |
-| Version | 1.2 |
-| Date | 16 décembre 2026 |
+| Version | 1.3 |
+| Date | 27 décembre 2026 |
 | Statut | À valider par le commanditaire |
 
 > Ce projet est un cas d'étude réalisé pour un portfolio. Le client est fictif, les données sont réelles et publiques.
@@ -22,6 +22,7 @@
 | 1.0 | 14/12/2026 | Première version |
 | 1.1 | 14/12/2026 | Décisions issues de l'exploration (phase 2) : période et granularité semestrielle (RG-02, RG-14), lignes identiques conservées (RG-07), plancher de 500 €/m² (RG-08), repli sur quatre semestres (RG-10), identifiant de mutation reconstruit (RG-17), rechargement complet (ENF-01). Points ouverts PO-1, PO-2 et PO-4 tranchés. |
 | 1.2 | 16/12/2026 | Question Q7 et page « Risque des garanties » (EF-50 à EF-55) : liquidité, volatilité, dispersion des prix et scénarios de baisse (RG-20 à RG-23). Point ouvert PO-5 sur le parc de logements. |
+| 1.3 | 27/12/2026 | Points ouverts PO-3 et PO-5 tranchés après le chargement des fichiers de l'INSEE (phase 5). Renvoi à la note de cadrage v1.3. |
 
 ### Sigles et codes utilisés
 
@@ -210,6 +211,6 @@ Le rapport sera accepté si :
 |---|---|---|---|
 | PO-1 | Le seuil de 10 ventes (RG-10) laisse-t-il assez de communes affichées ? | Paris et la petite couronne sont couverts à plus de 90 %. En grande couronne, seules 15 % (77) à 40 % (91) des communes atteignent 10 ventes d'appartements par an. | Garder 10 ventes, avec repli sur quatre semestres glissants (RG-10). |
 | PO-2 | Les centiles 1 et 99 (RG-08) écartent-ils trop ou pas assez de ventes ? | Seuls, ils laissent passer des prix absurdes : à Paris, le 1er centile est sous 100 €/m². | Plancher de 500 €/m² avant les centiles. Le 1er centile parisien remonte à environ 2 400 €/m², pour 2,8 % de ventes écartées. |
-| PO-3 | Le revenu Filosofi est-il disponible pour toutes les communes ? | Non vérifiable avec DVF seul. 1 285 communes ou arrondissements ont des ventes retenues. | **Ouvert** : contrôle de couverture lors de la jointure (phase 5). Afficher « non disponible » si le revenu manque (EF-44). |
+| PO-3 | Le revenu Filosofi est-il disponible pour toutes les communes ? | Non vérifiable avec DVF seul. 1 285 communes ou arrondissements ont des ventes retenues. Mesuré en phase 5 : 1 271 ont un revenu Filosofi 2023 ; les 14 autres sont couvertes par le secret statistique et comptent 20 ventes retenues. | **Tranché** : ces 14 communes affichent « non disponible » (EF-44). Leurs ventes restent comptées dans tous les autres indicateurs. |
 | PO-4 | Les ventes de logements neufs (VEFA) ont-elles une nature distincte ? | Oui : « Vente en l'état futur d'achèvement », 42 010 ventes d'un seul logement sur la période. | Exclusion confirmée par RG-01. |
-| PO-5 | Quel fichier du recensement donne le nombre de logements par commune et arrondissement, dans quelle géographie ? | À vérifier lors du téléchargement des sources (phase 5). | **Ouvert** : choisir le millésime le plus récent et contrôler sa correspondance avec le COG 2026. |
+| PO-5 | Quel fichier du recensement donne le nombre de logements par commune et arrondissement, dans quelle géographie ? | Mesuré en phase 5 : le recensement 2023 de l'INSEE donne le nombre de logements des 1 285 communes et arrondissements, dans le découpage des communes au 1er janvier 2026, le même que le COG 2026. Il sépare aussi maisons et appartements. | **Tranché** : recensement 2023, dernier millésime disponible par commune, utilisé pour le taux de rotation (RG-20). |
