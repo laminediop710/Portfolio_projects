@@ -21,6 +21,34 @@
 | 1.0 | 23/12/2026 | Première version |
 | 1.1 | 27/12/2026 | Notebooks Jupyter à la place des scripts Python et de `run_pipeline.py` (sections 3, 5 et 6) ; fond de carte choisi en phase 4 (PA-1) ; téléchargement à automatiser (PA-3) |
 
+### Sigles et codes utilisés
+
+Les sigles et les codes utilisés dans ce document.
+
+| Sigle ou code | Signification |
+|---|---|
+| DVF | Demandes de valeurs foncières : les ventes immobilières publiées par l'État |
+| DGFiP | Direction générale des Finances publiques, qui publie DVF |
+| INSEE | Institut national de la statistique et des études économiques |
+| Filosofi | Fichier localisé social et fiscal : les revenus par commune, publiés par l'INSEE |
+| IGN | Institut national de l'information géographique et forestière |
+| IDF | Île-de-France |
+| BI | Business intelligence : analyse de données pour aider à décider |
+| ETL | Extract, transform, load : extraire, transformer et charger les données |
+| SQL | Structured query language : le langage des bases de données |
+| DAX | Data analysis expressions : le langage de calcul de Power BI |
+| PBIP | Power BI Project : format de rapport fait de fichiers texte |
+| dwh | Data warehouse : entrepôt de données, la couche lue par Power BI |
+| SHA-256 | Secure hash algorithm : calcule l'empreinte d'un fichier |
+| EF | Exigence fonctionnelle : ce que le rapport doit faire |
+| ENF | Exigence non fonctionnelle : rapidité, sécurité, qualité |
+| RG | Règle de gestion : règle de calcul ou de tri des ventes |
+| TI | Test d'intégration : vérifie que les couches s'enchaînent bien |
+| PO | Point ouvert du cahier des charges |
+| PA | Point ouvert de l'architecture |
+
+Le nombre qui suit un code est son numéro : PO-3 est le 3e point ouvert.
+
 ## 1. Objet du document
 
 Le cahier des charges dit **ce que** le rapport doit faire. Ce document dit **comment** les données vont des fichiers publiés par l'État jusqu'au rapport Power BI : les étapes du flux, les outils, l'organisation de la base et du code, et la façon de relancer la chaîne.

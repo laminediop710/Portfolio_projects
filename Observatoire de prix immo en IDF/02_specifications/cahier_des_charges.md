@@ -23,6 +23,28 @@
 | 1.1 | 14/12/2026 | Décisions issues de l'exploration (phase 2) : période et granularité semestrielle (RG-02, RG-14), lignes identiques conservées (RG-07), plancher de 500 €/m² (RG-08), repli sur quatre semestres (RG-10), identifiant de mutation reconstruit (RG-17), rechargement complet (ENF-01). Points ouverts PO-1, PO-2 et PO-4 tranchés. |
 | 1.2 | 16/12/2026 | Question Q7 et page « Risque des garanties » (EF-50 à EF-55) : liquidité, volatilité, dispersion des prix et scénarios de baisse (RG-20 à RG-23). Point ouvert PO-5 sur le parc de logements. |
 
+### Sigles et codes utilisés
+
+Les sigles et les codes utilisés dans ce document.
+
+| Sigle ou code | Signification |
+|---|---|
+| DVF | Demandes de valeurs foncières : les ventes immobilières publiées par l'État |
+| INSEE | Institut national de la statistique et des études économiques |
+| COG | Code officiel géographique : la liste officielle des communes, tenue par l'INSEE |
+| Filosofi | Fichier localisé social et fiscal : les revenus par commune, publiés par l'INSEE |
+| VEFA | Vente en l'état futur d'achèvement : logement neuf vendu sur plan |
+| BI | Business intelligence : analyse de données pour aider à décider |
+| DAX | Data analysis expressions : le langage de calcul de Power BI |
+| Q1 à Q7 | Questions métier de la note de cadrage |
+| K01 à K18 | Indicateurs du catalogue |
+| EF | Exigence fonctionnelle : ce que le rapport doit faire |
+| ENF | Exigence non fonctionnelle : rapidité, sécurité, qualité |
+| RG | Règle de gestion : règle de calcul ou de tri des ventes |
+| PO | Point ouvert du cahier des charges |
+
+Le nombre qui suit un code est son numéro : RG-04 est la 4e règle de gestion.
+
 ## 1. Objet du document
 
 Ce cahier des charges décrit ce que le rapport Power BI doit faire : les pages, les indicateurs, les filtres et les règles de calcul. Il traduit les sept questions métier de la note de cadrage en exigences vérifiables. Il ne décrit pas la solution technique, qui fera l'objet du document d'architecture (phase 3).

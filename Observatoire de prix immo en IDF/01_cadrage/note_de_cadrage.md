@@ -23,6 +23,30 @@
 | 1.2 | 16/12/2026 | Angle « risque des garanties » : distinction valeur vénale et valeur hypothécaire, question Q7 (liquidité, volatilité, scénarios de baisse), cinquième page du rapport, source INSEE sur le parc de logements, pistes d'évolution (DPE, Géorisques, copropriétés) |
 | 1.3 | 27/12/2026 | Source du fond de carte : contours des communes de l'IGN à la place des coordonnées des DVF géolocalisées d'Etalab, qui servent seulement aux contrôles (décision PA-1, phase 4) |
 
+### Sigles et codes utilisés
+
+Les sigles et les codes utilisés dans ce document.
+
+| Sigle ou code | Signification |
+|---|---|
+| DVF | Demandes de valeurs foncières : les ventes immobilières publiées par l'État |
+| DGFiP | Direction générale des Finances publiques, qui publie DVF |
+| INSEE | Institut national de la statistique et des études économiques |
+| COG | Code officiel géographique : la liste officielle des communes, tenue par l'INSEE |
+| Filosofi | Fichier localisé social et fiscal : les revenus par commune, publiés par l'INSEE |
+| IGN | Institut national de l'information géographique et forestière |
+| VEFA | Vente en l'état futur d'achèvement : logement neuf vendu sur plan |
+| DPE | Diagnostic de performance énergétique |
+| ADEME | Agence de l'environnement et de la maîtrise de l'énergie, aujourd'hui Agence de la transition écologique |
+| LTV | Loan to value : montant du prêt divisé par la valeur du bien |
+| BI | Business intelligence : analyse de données pour aider à décider |
+| ETL | Extract, transform, load : extraire, transformer et charger les données |
+| SQL | Structured query language : le langage des bases de données |
+| Q1 à Q7 | Questions métier de la note de cadrage |
+| PA | Point ouvert de l'architecture |
+
+Le nombre qui suit un code est son numéro : PA-1 est le 1er point ouvert de l'architecture.
+
 ## 1. Contexte
 
 Depuis 2022, la hausse des taux d'intérêt a freiné le marché immobilier francilien. Les volumes de ventes ont baissé et les prix ont reculé dans de nombreuses communes, à des rythmes très différents d'un territoire à l'autre.

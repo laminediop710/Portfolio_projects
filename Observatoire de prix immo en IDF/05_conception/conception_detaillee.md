@@ -24,6 +24,41 @@
 | 1.1 | 27/12/2026 | Script de création de la couche `raw` complété et commenté (section 3.7) |
 | 1.2 | 27/12/2026 | Notebooks à la place des scripts Python, comme dans l'architecture v1.1 (sections 3.1, 3.6 et 4.4) ; renvoi à la note de cadrage mise à jour (section 5.8) |
 
+### Sigles et codes utilisés
+
+Les sigles et les codes utilisés dans ce document.
+
+| Sigle ou code | Signification |
+|---|---|
+| DVF | Demandes de valeurs foncières : les ventes immobilières publiées par l'État |
+| INSEE | Institut national de la statistique et des études économiques |
+| COG | Code officiel géographique : la liste officielle des communes, tenue par l'INSEE |
+| Filosofi | Fichier localisé social et fiscal : les revenus par commune, publiés par l'INSEE |
+| IGN | Institut national de l'information géographique et forestière |
+| CGI | Code général des impôts |
+| BI | Business intelligence : analyse de données pour aider à décider |
+| SQL | Structured query language : le langage des bases de données |
+| DAX | Data analysis expressions : le langage de calcul de Power BI |
+| dwh | Data warehouse : entrepôt de données, la couche lue par Power BI |
+| SHA-256 | Secure hash algorithm : calcule l'empreinte d'un fichier |
+| UTF-8 | Unicode transformation format : encodage qui gère les accents |
+| S1, S2 | 1er et 2e semestre d'une année |
+| T1 à T4 | Les quatre trimestres d'une année |
+| Q1 à Q7 | Questions métier de la note de cadrage |
+| K01 à K18 | Indicateurs du catalogue |
+| EF | Exigence fonctionnelle : ce que le rapport doit faire |
+| ENF | Exigence non fonctionnelle : rapidité, sécurité, qualité |
+| RG | Règle de gestion : règle de calcul ou de tri des ventes |
+| CH | Règle technique du chargement (couche raw) |
+| ST | Règle technique de la couche staging |
+| TU | Test unitaire : vérifie une seule règle sur un petit cas. La lettre donne la couche : R pour raw, S pour staging, D pour dwh |
+| TI | Test d'intégration : vérifie que les couches s'enchaînent bien |
+| PO | Point ouvert du cahier des charges |
+| PA | Point ouvert de l'architecture |
+| PC | Point ouvert de la conception détaillée |
+
+Le nombre qui suit un code est son numéro : TU-S04 est le 4e test unitaire de la couche staging.
+
 ## 1. Objet du document
 
 Le document d'architecture a fixé le plan général : trois couches dans PostgreSQL (`raw`, `staging`, `dwh`) et cinq étapes. Ce document descend d'un niveau : pour chaque table, il donne ses colonnes, leur type, sa clé et la règle qui la remplit. C'est la base des scripts de la phase 5 et des tests unitaires de la phase 6.

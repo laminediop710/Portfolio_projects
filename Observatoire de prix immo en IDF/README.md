@@ -6,6 +6,34 @@ Entrepôt PostgreSQL et rapport Power BI construits à partir des fichiers bruts
 
 > Projet en cours : phases 0 à 4 terminées. Ce README sera complété en phase 10 (architecture, captures, résultats, procédure de relance).
 
+## Sigles et codes utilisés
+
+Les sigles et les codes utilisés dans les documents du projet.
+
+| Sigle ou code | Signification |
+|---|---|
+| DVF | Demandes de valeurs foncières : les ventes immobilières publiées par l'État |
+| DGFiP | Direction générale des Finances publiques, qui publie DVF |
+| BI | Business intelligence : analyse de données pour aider à décider |
+| KPI | Key performance indicator : indicateur clé |
+| SQL | Structured query language : le langage des bases de données |
+| PBIP | Power BI Project : format de rapport fait de fichiers texte |
+| dwh | Data warehouse : entrepôt de données, la couche lue par Power BI |
+| Q1 à Q7 | Questions métier de la note de cadrage |
+| K01 à K18 | Indicateurs du catalogue |
+| EF | Exigence fonctionnelle : ce que le rapport doit faire |
+| ENF | Exigence non fonctionnelle : rapidité, sécurité, qualité |
+| RG | Règle de gestion : règle de calcul ou de tri des ventes |
+| CH | Règle technique du chargement (couche raw) |
+| ST | Règle technique de la couche staging |
+| TU | Test unitaire : vérifie une seule règle sur un petit cas. La lettre donne la couche : R pour raw, S pour staging, D pour dwh |
+| TI | Test d'intégration : vérifie que les couches s'enchaînent bien |
+| PO | Point ouvert du cahier des charges |
+| PA | Point ouvert de l'architecture |
+| PC | Point ouvert de la conception détaillée |
+
+Le nombre qui suit un code est son numéro : TU-S04 est le 4e test unitaire de la couche staging.
+
 ## Premiers chiffres de l'exploration
 
 - 2 410 074 lignes DVF brutes en Île-de-France, regroupées en 975 499 mutations.

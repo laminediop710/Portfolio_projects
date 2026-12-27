@@ -1,5 +1,19 @@
 # data/
 
+## Sigles utilisés
+
+Les sigles et les codes utilisés dans ce document.
+
+| Sigle ou code | Signification |
+|---|---|
+| DVF | Demandes de valeurs foncières : les ventes immobilières publiées par l'État |
+| DGFiP | Direction générale des Finances publiques, qui publie DVF |
+| INSEE | Institut national de la statistique et des études économiques |
+| Filosofi | Fichier localisé social et fiscal : les revenus par commune, publiés par l'INSEE |
+| PO | Point ouvert du cahier des charges |
+
+Le nombre qui suit un code est son numéro : PO-5 est le 5e point ouvert.
+
 Ce dossier reste vide sur GitHub : les fichiers DVF contiennent des données personnelles et ne sont jamais publiés. Les fichiers bruts sont téléchargés dans `data/raw/` par le notebook de profilage, puis par les scripts de `06_etl/`.
 
 | Source | Rôle dans le projet | Lien |
