@@ -8,7 +8,7 @@
 | Phase | Phase 3 : architecture |
 | Documents de référence | [Note de cadrage](../01_cadrage/note_de_cadrage.md) v1.3, [cahier des charges](../02_specifications/cahier_des_charges.md) v1.2, [notebook de profilage](../03_exploration/profilage.ipynb) |
 | Rédigé par | Mouhamadou Lamine Diop, Data Analyst BI |
-| Version | 1.1 |
+| Version | 1.2 |
 | Date | 27 décembre 2026 |
 | Statut | À valider |
 
@@ -20,6 +20,7 @@
 |---|---|---|
 | 1.0 | 23/12/2026 | Première version |
 | 1.1 | 27/12/2026 | Notebooks Jupyter à la place des scripts Python et de `run_pipeline.py` (sections 3, 5 et 6) ; fond de carte choisi en phase 4 (PA-1) ; téléchargement à automatiser (PA-3) |
+| 1.2 | 27/12/2026 | Notebook `00_telechargement_insee.ipynb` et script `05_staging_insee.sql` ajoutés ; volumes mesurés ; PO-3 et PO-5 tranchés ; PA-3 réglé pour l'INSEE |
 
 ### Sigles et codes utilisés
 
@@ -72,7 +73,7 @@ La chaîne compte cinq étapes, toujours exécutées dans le même ordre :
 
 | Étape | Ce qui se passe | Outil | Résultat |
 |---|---|---|---|
-| 1. Téléchargement | Récupération des six fichiers DVF et des fichiers INSEE | À la main pour l'instant (PA-3) | Fichiers zip et csv dans `data/raw/` |
+| 1. Téléchargement | Récupération des six fichiers DVF et des fichiers INSEE | Notebook Python pour l'INSEE ; à la main pour DVF pour l'instant (PA-3) | Fichiers zip et csv dans `data/raw/` |
 | 2. Chargement | Lecture des fichiers en texte, sans conversion ; seules les lignes des 8 départements franciliens sont gardées | Notebook Python | Schéma `raw` de PostgreSQL |
 | 3. Nettoyage | Conversion des types, code INSEE, reconstruction des ventes, application des règles de gestion | SQL | Schéma `staging`, avec la table des rejets |
 | 4. Modélisation | Construction des tables de faits et de dimensions | SQL | Schéma `dwh` |
@@ -96,7 +97,7 @@ La base `observatoire_dvf` est découpée en trois schémas, un par couche. Chaq
 ### 4.1 Couche `raw` : les données telles que publiées
 
 - Une table `raw.dvf` qui reçoit les lignes franciliennes des six fichiers, **toutes les colonnes en texte**, sans aucune transformation. On y ajoute seulement le nom du fichier d'origine et un numéro de ligne.
-- Une table par référentiel INSEE : `raw.cog_communes`, `raw.filosofi`, `raw.populations`, `raw.logements`.
+- Une table par référentiel INSEE : `raw.cog_communes`, `raw.cog_mouvements`, `raw.filosofi`, `raw.populations`, `raw.logements`.
 - Une table `raw.journal_chargement` qui garde, pour chaque fichier chargé, son nom, sa taille, son empreinte (hash SHA-256), son nombre de lignes et la date de chargement.
 
 Garder le brut intact permet de rejouer toute la suite sans retélécharger, et de prouver d'où vient chaque chiffre.
@@ -126,11 +127,13 @@ La table de faits ne contient ni adresse, ni parcelle, ni lot : le grain le plus
 
 ```
 06_etl/
+    00_telechargement_insee.ipynb     étape 1 pour les fichiers de l'INSEE
     01_base_et_chargement_raw.ipynb   création de la base, étape 2 et tests de la couche raw
     02_staging.ipynb                  étape 3 et tests de la couche staging
     03_dwh.ipynb                      étape 4 et tests de la couche dwh
 07_sql/
     00_schemas.sql         création des schémas raw, staging, dwh
+    05_staging_insee.sql   communes, communes fusionnées, revenus, populations, logements
     10_staging_lignes.sql
     20_staging_mutations.sql
     30_staging_regles.sql  RG-01 à RG-09
@@ -174,9 +177,9 @@ D'après le profilage (phase 2) :
 |---|---|
 | `raw.dvf` | 2 410 074 |
 | `staging.mutations` | 975 499 |
-| `staging.ventes_retenues` | 650 993 |
-| `staging.rejets` | environ 324 500 |
-| `dwh` dimension commune | 1 287 communes et arrondissements |
+| `staging.ventes_retenues` | 645 564 |
+| `staging.rejets` | 329 935 |
+| `dwh` dimension commune | 1 285 communes et arrondissements |
 
 Ces volumes serviront de valeurs de référence aux tests d'intégration.
 
@@ -202,9 +205,9 @@ Chaque test vérifie qu'une étape transmet correctement les données à la suiv
 |---|---|---|
 | PA-1 | Contours des communes pour la carte (EF-11, EF-51) : Power BI a besoin d'un fond de carte par code INSEE | **Tranché en phase 4** : contours ADMIN EXPRESS de l'IGN, convertis en TopoJSON (conception détaillée, section 5.8) |
 | PA-2 | Version de PostgreSQL et de Python installées sur le poste | À noter dans le README en phase 10 |
-| PA-3 | Les fichiers sont téléchargés à la main, alors que la note de cadrage demande une chaîne relancée de zéro sans intervention manuelle | Ajouter le téléchargement au premier notebook avant la fin de la phase 5 |
-| PO-3 | Couverture du revenu Filosofi (repris du cahier des charges) | Contrôle lors de la jointure, en phase 5 |
-| PO-5 | Fichier du recensement pour le nombre de logements (repris du cahier des charges) | Choix du millésime en phase 5 |
+| PA-3 | Les fichiers sont téléchargés à la main, alors que la note de cadrage demande une chaîne relancée de zéro sans intervention manuelle | **Fait pour l'INSEE** (`00_telechargement_insee.ipynb`). À faire pour les six fichiers DVF avant la fin de la phase 5 |
+| PO-3 | Couverture du revenu Filosofi (repris du cahier des charges) | **Tranché en phase 5** : 1 271 communes sur 1 285 (conception détaillée, section 4.9) |
+| PO-5 | Fichier du recensement pour le nombre de logements (repris du cahier des charges) | **Tranché en phase 5** : recensement 2023, toutes les communes couvertes (conception détaillée, section 4.9) |
 
 ## 11. Validation
 

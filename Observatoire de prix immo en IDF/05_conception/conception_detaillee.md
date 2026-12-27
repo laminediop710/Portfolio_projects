@@ -8,7 +8,7 @@
 | Phase | Phase 4 : conception détaillée |
 | Documents de référence | [Cahier des charges](../02_specifications/cahier_des_charges.md) v1.2, [dictionnaire de données](../03_exploration/dictionnaire_donnees.xlsx), [document d'architecture](../04_architecture/architecture.md) v1.1 |
 | Rédigé par | Mouhamadou Lamine Diop, Data Analyst BI |
-| Version | 1.2 |
+| Version | 1.3 |
 | Date | 27 décembre 2026 |
 | Statut | À valider |
 
@@ -23,6 +23,7 @@
 | 1.0 | 27/12/2026 | Couche `dwh` : modèle en étoile, agrégats, tables de qualité, répartition SQL et DAX des indicateurs, décision sur la carte (PA-1) |
 | 1.1 | 27/12/2026 | Script de création de la couche `raw` complété et commenté (section 3.7) |
 | 1.2 | 27/12/2026 | Notebooks à la place des scripts Python, comme dans l'architecture v1.1 (sections 3.1, 3.6 et 4.4) ; renvoi à la note de cadrage mise à jour (section 5.8) |
+| 1.3 | 27/12/2026 | Fichiers de l'INSEE choisis et chargés (sections 3.1, 3.5, 3.8 et 4.7) ; rattachement des communes fusionnées ; points PO-3, PO-5, PC-1 et PC-2 tranchés ; volumes mesurés |
 
 ### Sigles et codes utilisés
 
@@ -85,12 +86,13 @@ Le document est rédigé couche par couche :
 | Table | Contenu | Lignes attendues | Rechargée à chaque lancement |
 |---|---|---|---|
 | `raw.lancement` | Un enregistrement par exécution du chargement (notebook `01_base_et_chargement_raw.ipynb`) | 1 de plus à chaque lancement | Non, historique conservé |
-| `raw.journal_chargement` | Un enregistrement par fichier chargé | 10 par lancement (6 DVF, 4 INSEE) | Non, historique conservé |
+| `raw.journal_chargement` | Un enregistrement par fichier chargé | 11 par lancement (6 DVF, 5 INSEE) | Non, historique conservé |
 | `raw.dvf` | Les lignes franciliennes des six fichiers DVF | 2 410 074 | Oui |
-| `raw.cog_communes` | Le code officiel géographique 2026 | environ 35 000 (toute la France) | Oui |
-| `raw.filosofi` | Le niveau de vie par commune | à mesurer en phase 5 (PO-3) | Oui |
-| `raw.populations` | Les populations légales par commune | à mesurer en phase 5 | Oui |
-| `raw.logements` | Le nombre de logements par commune | à mesurer en phase 5 (PO-5) | Oui |
+| `raw.cog_communes` | Le code officiel géographique 2026 | 37 496 (toute la France) | Oui |
+| `raw.cog_mouvements` | Les fusions et changements de nom des communes | 13 734 (toute la France) | Oui |
+| `raw.filosofi` | Le niveau de vie médian par commune, année 2023 | 1 286 | Oui |
+| `raw.populations` | Les populations de référence 2025 par commune | 3 858 (3 par commune) | Oui |
+| `raw.logements` | Le nombre de logements par commune, recensement 2023 | 5 144 (4 par commune) | Oui |
 
 Les deux premières tables gardent l'historique : on peut ainsi savoir quand et avec quels fichiers chaque version de l'entrepôt a été construite (EF-43). Les cinq autres sont vidées puis rechargées à chaque lancement (ENF-01).
 
@@ -186,7 +188,17 @@ Elles suivent le même principe que `raw.dvf` : les colonnes du fichier en `text
 
 Pour `raw.cog_communes`, le fichier des communes du COG 2026 comporte les colonnes `TYPECOM`, `COM`, `REG`, `DEP`, `CTCD`, `ARR`, `TNCC`, `NCC`, `NCCENR`, `LIBELLE`, `CAN` et `COMPARENT`, reprises en minuscules. Il est chargé pour toute la France : le filtre sur l'Île-de-France se fera en `staging`, ce qui permet de vérifier qu'aucune commune de DVF n'est absente du référentiel.
 
-Pour `raw.filosofi`, `raw.populations` et `raw.logements`, la liste exacte des colonnes sera fixée en phase 5, au moment de choisir les fichiers (points ouverts PO-3 et PO-5).
+`raw.cog_mouvements` reprend de la même façon le fichier des mouvements de communes depuis 1943 (14 colonnes). Il sert à rattacher les communes fusionnées (PC-2).
+
+Les trois autres fichiers viennent de l'API de l'INSEE. Ils sont en format « long » : une ligne donne une seule valeur, et les autres colonnes disent de quoi il s'agit. On garde les communes (`COM`) et arrondissements (`ARM`) d'Île-de-France, et seulement les lignes utiles :
+
+| Table | Jeu de données INSEE | Lignes gardées |
+|---|---|---|
+| `raw.filosofi` | `DS_FILOSOFI_CC`, 2023 | `FILOSOFI_MEASURE` = `MED_SL` (niveau de vie médian) |
+| `raw.populations` | `DS_POPULATIONS_REFERENCE`, 2025 | Les trois populations : `PMUN` municipale, `PCAP` comptée à part, `PTOT` totale |
+| `raw.logements` | `DS_RP_LOGEMENT_PRINC`, 2023 | `RP_MEASURE` = `DWELLINGS`, année 2023, toutes les autres colonnes à `_T` (total) sauf `TDW`, le type de logement |
+
+Chaque fichier donne 1 286 codes : les 1 285 communes et arrondissements du projet, plus la ville de Paris entière (75056), écartée en `staging`.
 
 ### 3.6 Règles de chargement
 
@@ -203,7 +215,7 @@ Pour `raw.filosofi`, `raw.populations` et `raw.logements`, la liste exacte des c
 
 ### 3.7 Script de création
 
-Le script complet et commenté est dans `07_sql/00_schemas.sql`, publié avec la phase 5. Il crée les trois schémas, les deux tables de suivi et `raw.dvf`. Les tables INSEE s'y ajouteront quand les fichiers seront choisis (PO-3, PO-5). Extrait, la table qui bloque le double chargement :
+Le script complet et commenté est dans `07_sql/00_schemas.sql`, publié avec la phase 5. Il crée les trois schémas, les deux tables de suivi et `raw.dvf`. Il crée aussi les cinq tables de l'INSEE. Extrait, la table qui bloque le double chargement :
 
 ```sql
 CREATE TABLE IF NOT EXISTS raw.journal_chargement (
@@ -242,6 +254,8 @@ CREATE TABLE IF NOT EXISTS raw.journal_chargement (
 | TU-R04 | Même fichier listé deux fois | Second chargement refusé (CH-01) |
 | TU-R05 | Une valeur avec virgule décimale, par exemple `124000,00` | Recopiée à l'identique dans `raw.dvf` |
 | TU-R06 | Clé (`_id_chargement`, `_num_ligne`) | Aucun doublon |
+| TU-R07 | Nombre de lignes des cinq tables de l'INSEE | Égal aux nombres de la section 3.1 |
+| TU-R08 | Arrondissements dans les trois fichiers statistiques | Les 20 arrondissements de Paris |
 
 ## 4. Couche `staging`
 
@@ -259,11 +273,13 @@ La couche `staging` transforme le brut en données propres, dans cet ordre :
 |---|---|---|
 | `staging.dvf_lignes` | une ligne de `raw.dvf` | 2 410 074 |
 | `staging.mutations` | une vente reconstruite | 975 499 |
-| `staging.ventes_retenues` | une vente d'un seul logement qui passe toutes les règles | environ 645 500 (voir 4.5) |
-| `staging.rejets` | une vente écartée | environ 330 000 |
-| `staging.communes` | une commune ou un arrondissement d'Île-de-France | 1 287 |
-| `staging.codes_postaux` | un couple commune et code postal | à mesurer |
-| `staging.revenus`, `staging.populations`, `staging.logements` | une commune | 1 287 au plus |
+| `staging.ventes_retenues` | une vente d'un seul logement qui passe toutes les règles | 645 564 |
+| `staging.rejets` | une vente écartée | 329 935 |
+| `staging.communes` | une commune ou un arrondissement d'Île-de-France | 1 285 |
+| `staging.passage_communes` | un ancien code de commune | 2 |
+| `staging.codes_postaux` | un couple commune et code postal | 1 313 |
+| `staging.revenus` | une commune | 1 271 |
+| `staging.populations`, `staging.logements` | une commune | 1 285 |
 
 Toutes ces tables sont vidées et reconstruites à chaque lancement (ENF-01).
 
@@ -356,16 +372,18 @@ Une ligne par vente qui passe toutes les règles. C'est la seule table que lira 
 | `annee` | `smallint` | Année de la date |
 | `semestre` | `text` | `2022-S1` pour janvier à juin, `2022-S2` pour juillet à décembre (RG-14) |
 | `trimestre` | `text` | `2022-T1` … `2022-T4` (EF-12, EF-22) |
-| `code_departement`, `code_insee` | `char` | |
+| `code_departement` | `char(2)` | |
+| `code_insee` | `char(5)` | Commune actuelle, après rattachement des communes fusionnées (PC-2) |
+| `code_insee_dvf` | `char(5)` | Code d'origine dans DVF, gardé pour contrôle |
 | `type_local` | `text` | Appartement ou Maison |
 | `surface_reelle_bati` | `integer` | Surface du logement |
 | `nombre_pieces` | `smallint` | |
-| `classe_pieces` | `text` | `1`, `2`, `3`, `4` ou `5 et plus` (RG-16) |
+| `classe_pieces` | `text` | `1`, `2`, `3`, `4`, `5 et plus` (RG-16) ou `non renseigné` (PC-1) |
 | `valeur_fonciere` | `numeric(15,2)` | Prix de la vente |
 | `prix_m2` | `numeric(10,2)` | RG-11 |
 | `surface_carrez_lot_1` | `numeric(8,2)` | Gardée pour le contrôle de cohérence des surfaces |
 
-Le profilage a retenu 650 993 ventes avec la règle RG-08 sans plancher. Avec le plancher de 500 €/m² décidé ensuite, environ 5 400 ventes de plus seront écartées : on attend donc environ 645 500 ventes. Le chiffre exact sera mesuré en phase 5 et servira de référence aux tests.
+Le profilage a retenu 650 993 ventes avec la règle RG-08 sans plancher. Avec le plancher de 500 €/m² décidé ensuite, il en reste **645 564**, mesurées en phase 5. Ce chiffre sert de référence aux tests.
 
 ### 4.6 `staging.rejets`
 
@@ -390,9 +408,11 @@ Une ligne par mutation écartée (RG-09).
 | `code_departement` | `char(2)` | `dep` (pour Paris : 75) |
 | `code_region` | `char(2)` | `reg` (11 pour l'Île-de-France) |
 
-**`staging.codes_postaux`** : les couples (code INSEE, code postal) distincts trouvés dans `staging.dvf_lignes`. Une commune peut avoir plusieurs codes postaux, et un code postal plusieurs communes : cette table permet la recherche par code postal de la fiche commune (EF-20).
+**`staging.codes_postaux`** : les couples (code INSEE, code postal) distincts trouvés dans `staging.dvf_lignes`, avec le code actuel pour les communes fusionnées. Une commune peut avoir plusieurs codes postaux, et un code postal plusieurs communes : cette table permet la recherche par code postal de la fiche commune (EF-20).
 
-**`staging.revenus`, `staging.populations`, `staging.logements`** : une ligne par code INSEE, avec respectivement le niveau de vie médian, la population et le nombre de logements. Leurs colonnes exactes dépendent des fichiers retenus en phase 5 (PO-3, PO-5). Une commune absente reste absente : on n'invente pas de valeur, le rapport affichera « non disponible » (EF-44).
+**`staging.revenus`, `staging.populations`, `staging.logements`** : une ligne par code INSEE, avec respectivement le niveau de vie médian, la population municipale et le nombre de logements (total, maisons, appartements), plus l'année des données. Une commune absente reste absente : on n'invente pas de valeur, le rapport affichera « non disponible » (EF-44).
+
+**`staging.passage_communes`** : une ligne par ancien code INSEE, avec la commune qui le remplace et la date du changement. Seuls comptent les changements postérieurs au début de la période étudiée. Le rattachement se fait dans `staging.ventes_retenues`, après la reconstruction des ventes : il ne change donc ni les mutations ni les rejets.
 
 ### 4.8 Contrôles de la couche
 
@@ -406,8 +426,10 @@ Une ligne par mutation écartée (RG-09).
 
 | N° | Point | Proposition |
 |---|---|---|
-| PC-1 | Le nombre de pièces vaut parfois 0 pour un logement, alors que RG-16 ne prévoit que les classes 1 à « 5 et plus » | Mesurer le volume en phase 5. Proposition : classe « non renseigné », visible dans le tableau par pièces mais exclue du calcul du budget par nombre de pièces (EF-23, EF-31) |
-| PC-2 | Des communes ont fusionné entre 2021 et 2026 : les ventes anciennes peuvent porter un code INSEE qui n'existe plus dans le COG 2026 | Mesurer les codes concernés avec ST-05, puis les rattacher à leur commune actuelle grâce à la table des mouvements de communes de l'INSEE |
+| PC-1 | Le nombre de pièces vaut parfois 0 pour un logement, alors que RG-16 ne prévoit que les classes 1 à « 5 et plus » | **Tranché en phase 5** : 340 ventes (0,05 %). Classe « non renseigné », visible dans le tableau par pièces mais exclue du calcul du budget par nombre de pièces (EF-23, EF-31) |
+| PC-2 | Des communes ont fusionné entre 2021 et 2026 : les ventes anciennes peuvent porter un code INSEE qui n'existe plus dans le COG 2026 | **Tranché en phase 5** : deux communes, Pierrefitte-sur-Seine (rejoint Saint-Denis en 2025, 615 ventes retenues) et Gouzangrez (rejoint Commeny en 2024, 5 ventes). Elles sont rattachées par `staging.passage_communes` |
+| PO-3 | Couverture du revenu Filosofi | **Tranché en phase 5** : 1 271 communes sur 1 285. Les 14 autres sont couvertes par le secret statistique ; elles comptent 20 ventes retenues |
+| PO-5 | Fichier du recensement pour le nombre de logements | **Tranché en phase 5** : jeu `DS_RP_LOGEMENT_PRINC`, année 2023, dans le découpage des communes au 1er janvier 2026. Les 1 285 communes sont couvertes |
 
 ### 4.10 Tests unitaires prévus pour cette couche (phase 6)
 
@@ -423,6 +445,7 @@ Une ligne par mutation écartée (RG-09).
 | TU-S08 | Une vente en l'état futur d'achèvement | Rejet RG-01 |
 | TU-S09 | Une date au 15 mars 2022 | `semestre` = `2022-S1`, `trimestre` = `2022-T1` |
 | TU-S10 | Deux lancements successifs | Mêmes `id_mutation` et mêmes rejets |
+| TU-S11 | Une vente à Pierrefitte-sur-Seine (93059) avant la fusion | `code_insee` = `93066`, Saint-Denis |
 
 ## 5. Couche `dwh`
 
@@ -448,7 +471,7 @@ erDiagram
 | `dwh.fait_ventes` | Faits | une vente retenue | environ 645 500 |
 | `dwh.dim_temps` | Dimension | un jour | 1 826 (1er juillet 2021 au 30 juin 2026) |
 | `dwh.dim_semestre` | Dimension | un semestre | 10 |
-| `dwh.dim_commune` | Dimension | une commune ou un arrondissement | 1 287 |
+| `dwh.dim_commune` | Dimension | une commune ou un arrondissement | 1 285 |
 | `dwh.dim_type_bien` | Dimension | un type de bien | 2 |
 | `dwh.agg_commune_semestre` | Agrégat | commune × semestre × type de bien | au plus 25 740 |
 | `dwh.agg_commune_risque` | Agrégat | commune × type de bien | au plus 2 574 |
@@ -543,7 +566,7 @@ Une ligne par commune et type de bien, pour la page Risque des garanties (Q7).
 | `evol_depuis_pic` | `numeric(6,4)` | Prix affiché du dernier semestre ÷ prix affiché de 2022-S2 - 1 (K05) |
 | `garantie_fragile` | `boolean` | Vrai si `taux_rotation` est dans le quart le plus bas et `volatilite` dans le quart le plus haut des communes du même département ; vide si la volatilité n'est pas calculable (RG-23, K18) |
 
-Le taux de rotation se calcule pour l'ensemble des logements de la commune, pas par type de bien, car le recensement ne donne pas toujours le nombre d'appartements et de maisons séparément. Ce point sera vérifié avec le fichier retenu en phase 5 (PO-5).
+Le taux de rotation se calcule pour l'ensemble des logements de la commune, pas par type de bien, comme le demande RG-20. Le fichier retenu en phase 5 donne aussi les maisons et les appartements séparément : un taux par type de bien reste possible plus tard.
 
 ### 5.6 Tables de qualité
 

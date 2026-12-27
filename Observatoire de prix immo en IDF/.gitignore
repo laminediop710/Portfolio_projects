@@ -14,3 +14,6 @@ __pycache__/
 *.pbix.bak
 .pbi/localSettings.json
 .pbi/cache.abf
+
+# Mot de passe de la base : jamais publié (seul .env.exemple l'est)
+.env
