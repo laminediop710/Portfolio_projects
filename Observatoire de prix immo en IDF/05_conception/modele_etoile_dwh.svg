@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 950" width="1400" height="950" font-family="Inter, Segoe UI, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<style>.t{font-size:16px;font-weight:700;fill:#fff}.k{font-size:11px;fill:#fff;opacity:.85}.c{font-size:13px;fill:#1d2733}.lab{font-size:12px;fill:#5b6878;font-style:italic}.card{font-size:12px;fill:#1d2733;font-weight:700}</style>
+<rect width="1400" height="950" fill="#f7f9fb"/>
+<text x="40" y="40" font-size="24" font-weight="700" fill="#1d2733">Modèle en étoile du dwh : Observatoire des prix immobiliers en Île-de-France</text>
+<text x="40" y="66" font-size="14" fill="#5b6878">Une vente retenue par ligne au centre, les axes d'analyse autour, deux agrégats précalculés en SQL pour les indicateurs qui demandent tout l'historique.</text>
+<line x1="400" y1="494" x2="560" y2="499" stroke="#8a97a8" stroke-width="2"/><text x="400" y="488" class="card" text-anchor="middle">1</text><text x="560" y="493" class="card" text-anchor="middle">N</text><text x="480" y="490" class="lab" text-anchor="middle">date</text>
+<line x1="700" y1="285" x2="700" y2="385" stroke="#8a97a8" stroke-width="2"/><text x="700" y="279" class="card" text-anchor="middle">1</text><text x="700" y="379" class="card" text-anchor="middle">N</text><text x="700" y="329" class="lab" text-anchor="middle">commune</text>
+<line x1="700" y1="735" x2="700" y2="621" stroke="#8a97a8" stroke-width="2"/><text x="700" y="729" class="card" text-anchor="middle">1</text><text x="700" y="615" class="card" text-anchor="middle">N</text><text x="700" y="672" class="lab" text-anchor="middle">type de bien</text>
+<line x1="285" y1="315" x2="285" y2="405" stroke="#8a97a8" stroke-width="2"/><text x="285" y="309" class="card" text-anchor="middle">1</text><text x="285" y="399" class="card" text-anchor="middle">N</text><text x="285" y="354" class="lab" text-anchor="middle">semestre</text>
+<line x1="825" y1="216" x2="1010" y2="240" stroke="#8a97a8" stroke-width="2"/><text x="825" y="210" class="card" text-anchor="middle">1</text><text x="1010" y="234" class="card" text-anchor="middle">N</text><text x="918" y="222" class="lab" text-anchor="middle">commune</text>
+<line x1="789" y1="285" x2="1071" y2="555" stroke="#8a97a8" stroke-width="2"/><text x="789" y="279" class="card" text-anchor="middle">1</text><text x="1071" y="549" class="card" text-anchor="middle">N</text><text x="930" y="414" class="lab" text-anchor="middle">commune</text>
+<line x1="815" y1="750" x2="1010" y2="688" stroke="#8a97a8" stroke-width="2"/><text x="815" y="744" class="card" text-anchor="middle">1</text><text x="1010" y="682" class="card" text-anchor="middle">N</text><text x="912" y="713" class="lab" text-anchor="middle">type de bien</text>
+<line x1="745" y1="735" x2="1086" y2="345" stroke="#8a97a8" stroke-width="2"/><text x="745" y="729" class="card" text-anchor="middle">1</text><text x="1086" y="339" class="card" text-anchor="middle">N</text><text x="916" y="534" class="lab" text-anchor="middle"></text>
+<path d="M285,145 V86 H1160 V175" fill="none" stroke="#8a97a8" stroke-width="2"/><text x="293" y="139" class="card">1</text><text x="1168" y="169" class="card">N</text><text x="722" y="80" class="lab" text-anchor="middle">semestre</text>
+<rect x="560" y="385" width="280" height="236" rx="10" fill="#fff" stroke="#1f4e79" stroke-width="2"/>
+<path d="M560,395 a10,10 0 0 1 10,-10 h260 a10,10 0 0 1 10,10 v38 h-280 z" fill="#1f4e79"/>
+<text x="574" y="407" class="t">fait_ventes</text><text x="574" y="424" class="k">Faits</text>
+<text x="574" y="451" class="c">id_vente (PK)</text>
+<text x="574" y="473" class="c">date_key (FK)</text>
+<text x="574" y="495" class="c">code_insee (FK)</text>
+<text x="574" y="517" class="c">id_type_bien (FK)</text>
+<text x="574" y="539" class="c">classe_pieces</text>
+<text x="574" y="561" class="c">surface_reelle_bati</text>
+<text x="574" y="583" class="c">valeur_fonciere</text>
+<text x="574" y="605" class="c">prix_m2</text>
+<rect x="170" y="405" width="230" height="170" rx="10" fill="#fff" stroke="#2e7d6b" stroke-width="2"/>
+<path d="M170,415 a10,10 0 0 1 10,-10 h210 a10,10 0 0 1 10,10 v38 h-230 z" fill="#2e7d6b"/>
+<text x="184" y="427" class="t">dim_temps</text><text x="184" y="444" class="k">Dimension</text>
+<text x="184" y="471" class="c">date_key (PK)</text>
+<text x="184" y="493" class="c">date</text>
+<text x="184" y="515" class="c">annee, mois</text>
+<text x="184" y="537" class="c">trimestre</text>
+<text x="184" y="559" class="c">semestre (FK)</text>
+<rect x="170" y="145" width="230" height="170" rx="10" fill="#fff" stroke="#2e7d6b" stroke-width="2"/>
+<path d="M170,155 a10,10 0 0 1 10,-10 h210 a10,10 0 0 1 10,10 v38 h-230 z" fill="#2e7d6b"/>
+<text x="184" y="167" class="t">dim_semestre</text><text x="184" y="184" class="k">Dimension</text>
+<text x="184" y="211" class="c">semestre (PK)</text>
+<text x="184" y="233" class="c">annee, numero, ordre</text>
+<text x="184" y="255" class="c">annee_complete</text>
+<text x="184" y="277" class="c">est_pic (2022-S2)</text>
+<text x="184" y="299" class="c">est_dernier</text>
+<rect x="575" y="115" width="250" height="170" rx="10" fill="#fff" stroke="#2e7d6b" stroke-width="2"/>
+<path d="M575,125 a10,10 0 0 1 10,-10 h230 a10,10 0 0 1 10,10 v38 h-250 z" fill="#2e7d6b"/>
+<text x="589" y="137" class="t">dim_commune</text><text x="589" y="154" class="k">Dimension</text>
+<text x="589" y="181" class="c">code_insee (PK)</text>
+<text x="589" y="203" class="c">nom, departement</text>
+<text x="589" y="225" class="c">couronne, codes_postaux</text>
+<text x="589" y="247" class="c">niveau_vie_median</text>
+<text x="589" y="269" class="c">population, nb_logements</text>
+<rect x="585" y="735" width="230" height="104" rx="10" fill="#fff" stroke="#2e7d6b" stroke-width="2"/>
+<path d="M585,745 a10,10 0 0 1 10,-10 h210 a10,10 0 0 1 10,10 v38 h-230 z" fill="#2e7d6b"/>
+<text x="599" y="757" class="t">dim_type_bien</text><text x="599" y="774" class="k">Dimension</text>
+<text x="599" y="801" class="c">id_type_bien (PK)</text>
+<text x="599" y="823" class="c">libelle : Appartement, Maison</text>
+<rect x="1010" y="175" width="300" height="170" rx="10" fill="#fff" stroke="#b26a00" stroke-width="2"/>
+<path d="M1010,185 a10,10 0 0 1 10,-10 h280 a10,10 0 0 1 10,10 v38 h-300 z" fill="#b26a00"/>
+<text x="1024" y="197" class="t">agg_commune_semestre</text><text x="1024" y="214" class="k">Agrégat SQL</text>
+<text x="1024" y="241" class="c">code_insee, semestre, id_type_bien</text>
+<text x="1024" y="263" class="c">nb_ventes, prix_m2_median</text>
+<text x="1024" y="285" class="c">prix_m2_q1, prix_m2_q3</text>
+<text x="1024" y="307" class="c">prix_m2_affiche, base_prix (RG-10)</text>
+<text x="1024" y="329" class="c">evol_prix_n1</text>
+<rect x="1010" y="555" width="300" height="170" rx="10" fill="#fff" stroke="#b26a00" stroke-width="2"/>
+<path d="M1010,565 a10,10 0 0 1 10,-10 h280 a10,10 0 0 1 10,10 v38 h-300 z" fill="#b26a00"/>
+<text x="1024" y="577" class="t">agg_commune_risque</text><text x="1024" y="594" class="k">Agrégat SQL</text>
+<text x="1024" y="621" class="c">code_insee, id_type_bien</text>
+<text x="1024" y="643" class="c">taux_rotation (RG-20)</text>
+<text x="1024" y="665" class="c">volatilite (RG-21)</text>
+<text x="1024" y="687" class="c">evol_depuis_pic</text>
+<text x="1024" y="709" class="c">garantie_fragile (RG-23)</text>
+<rect x="40" y="695" width="270" height="126" rx="10" fill="#fff" stroke="#6b6b6b" stroke-width="2"/>
+<path d="M40,705 a10,10 0 0 1 10,-10 h250 a10,10 0 0 1 10,10 v38 h-270 z" fill="#6b6b6b"/>
+<text x="54" y="717" class="t">qualite_millesime</text><text x="54" y="734" class="k">Qualité</text>
+<text x="54" y="761" class="c">millesime</text>
+<text x="54" y="783" class="c">lignes, mutations, ventes, rejets</text>
+<text x="54" y="805" class="c">dates de publication et de chargement</text>
+<rect x="330" y="755" width="200" height="104" rx="10" fill="#fff" stroke="#6b6b6b" stroke-width="2"/>
+<path d="M330,765 a10,10 0 0 1 10,-10 h180 a10,10 0 0 1 10,10 v38 h-200 z" fill="#6b6b6b"/>
+<text x="344" y="777" class="t">qualite_rejets</text><text x="344" y="794" class="k">Qualité</text>
+<text x="344" y="821" class="c">millesime, departement</text>
+<text x="344" y="843" class="c">regle, nb_rejets</text>
+<rect x="870" y="790" width="16" height="16" rx="3" fill="#1f4e79"/><text x="894" y="803" class="c">Table de faits</text>
+<rect x="870" y="816" width="16" height="16" rx="3" fill="#2e7d6b"/><text x="894" y="829" class="c">Dimension</text>
+<rect x="870" y="842" width="16" height="16" rx="3" fill="#b26a00"/><text x="894" y="855" class="c">Agrégat précalculé en SQL</text>
+<rect x="870" y="868" width="16" height="16" rx="3" fill="#6b6b6b"/><text x="894" y="881" class="c">Table de qualité (page 5)</text>
+<text x="870" y="912" class="lab">1 … N : une ligne de la dimension pour plusieurs lignes de la table reliée</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5ZmJkMzRmMC1lODE3LTRlZGMtYThkNy0zMDEzNzdiZDMwM2QAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaAjnQHkvjKGJW1u7BiNt/VwAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpjYThhYjBlYi0zMTY4LTRhNTMtOGUyZi0zODMwNDBiNmNhODNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoDcZXuNYfI3Hu/i6hjcdKEwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggX+FjNsLptA2CZ4igXG3oEYZqhc7BWlRsElo2OkpYF5CkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaEOthiduFsYKAUs2KbyRzBsAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIGIxP76X/VYz4iWf2fH74mjcSxiIscsvBYURIu0yVm/EZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSLlZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjlmYmQzNGYwLWU4MTctNGVkYy1hOGQ3LTMwMTM3N2JkMzAzZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmU0MDU1MDY3LTBkYjktNGU5MC05MDNmLTBjNWUzMjAzZTYzYXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBf4WM2wum0DYJniKBcbegRhmqFzsFaVGwSWjY6SlgXkKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggSlkCmZi5l78Ttr7yezFMFRcTSTJsPiOCe3S/60AEE/WiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggcLodNAVeM97J8lLv0/rNEFS+e+pUY8Y+fME08iXhqPN0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQA0xuB68coPrq58MO7n/8w4lrolZKTOu0LfsXxzNE23y+KlnRPVA1/dyMhsJA2hGAjPD5Zh8zjUMMLLKAhQb7wo=</c2pa:manifest></metadata></svg>
