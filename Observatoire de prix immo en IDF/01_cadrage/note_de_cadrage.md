@@ -8,8 +8,8 @@
 | Phase | Phase 0 : cadrage |
 | Commanditaire | Direction du crédit immobilier d'une banque régionale (client fictif) |
 | Rédigé par | Mouhamadou Lamine Diop, Data Analyst BI |
-| Version | 1.2 |
-| Date | 16 décembre 2026 |
+| Version | 1.3 |
+| Date | 27 décembre 2026 |
 | Statut | À valider par le commanditaire |
 
 > Ce projet est un cas d'étude réalisé pour un portfolio. Le client est fictif, les données sont réelles et publiques.
@@ -21,6 +21,7 @@
 | 1.0 | 14/12/2026 | Première version |
 | 1.1 | 14/12/2026 | Mise à jour après l'exploration des données (phase 2) : période du 2e semestre 2021 au 1er semestre 2026, analyse par semestre, pic de référence au 2e semestre 2022, sources DVF+ et populations légales ajoutées, rechargement complet à chaque publication |
 | 1.2 | 16/12/2026 | Angle « risque des garanties » : distinction valeur vénale et valeur hypothécaire, question Q7 (liquidité, volatilité, scénarios de baisse), cinquième page du rapport, source INSEE sur le parc de logements, pistes d'évolution (DPE, Géorisques, copropriétés) |
+| 1.3 | 27/12/2026 | Source du fond de carte : contours des communes de l'IGN à la place des coordonnées des DVF géolocalisées d'Etalab, qui servent seulement aux contrôles (décision PA-1, phase 4) |
 
 ## 1. Contexte
 
@@ -101,10 +102,11 @@ Un banquier regarde aussi des critères que DVF ne contient pas. Ils pourront en
 | Source | Producteur | Usage dans le projet |
 |---|---|---|
 | DVF, fichiers bruts | DGFiP, sur data.gouv.fr | Source principale : les ventes immobilières |
-| DVF géolocalisées | Etalab, sur data.gouv.fr | Contrôle des résultats (tests de validation) et coordonnées pour la carte |
+| DVF géolocalisées | Etalab, sur data.gouv.fr | Contrôle des résultats (tests de validation) |
 | DVF+ open data | Cerema, sur data.gouv.fr | Second point de contrôle des résultats |
 | Filosofi 2023 | INSEE | Niveau de vie médian par commune (Q3) |
 | Code officiel géographique 2026 | INSEE | Référentiel des communes, départements et régions |
+| Contours des communes, ADMIN EXPRESS | IGN | Fond de carte du rapport : une couleur par commune et par arrondissement de Paris |
 | Populations légales | INSEE | Population des communes (dimension commune) |
 | Recensement de la population, logements | INSEE | Nombre de logements par commune, pour mesurer la liquidité du marché (Q7) |
 
