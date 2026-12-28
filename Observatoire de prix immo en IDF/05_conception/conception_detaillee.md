@@ -6,10 +6,10 @@
 |---|---|
 | Projet | Observatoire des prix immobiliers (DVF) |
 | Phase | Phase 4 : conception détaillée |
-| Documents de référence | [Cahier des charges](../02_specifications/cahier_des_charges.md) v1.2, [dictionnaire de données](../03_exploration/dictionnaire_donnees.xlsx), [document d'architecture](../04_architecture/architecture.md) v1.1 |
+| Documents de référence | [Cahier des charges](../02_specifications/cahier_des_charges.md) v1.4, [dictionnaire de données](../03_exploration/dictionnaire_donnees.xlsx), [document d'architecture](../04_architecture/architecture.md) v1.1 |
 | Rédigé par | Mouhamadou Lamine Diop, Data Analyst BI |
-| Version | 1.3 |
-| Date | 27 décembre 2026 |
+| Version | 1.5 |
+| Date | 28 décembre 2026 |
 | Statut | À valider |
 
 > Ce projet est un cas d'étude réalisé pour un portfolio. Le client est fictif, les données sont réelles et publiques.
@@ -24,6 +24,8 @@
 | 1.1 | 27/12/2026 | Script de création de la couche `raw` complété et commenté (section 3.7) |
 | 1.2 | 27/12/2026 | Notebooks à la place des scripts Python, comme dans l'architecture v1.1 (sections 3.1, 3.6 et 4.4) ; renvoi à la note de cadrage mise à jour (section 5.8) |
 | 1.3 | 27/12/2026 | Fichiers de l'INSEE choisis et chargés (sections 3.1, 3.5, 3.8 et 4.7) ; rattachement des communes fusionnées ; points PO-3, PO-5, PC-1 et PC-2 tranchés ; volumes mesurés |
+| 1.4 | 27/12/2026 | Couche `dwh` réalisée (section 5) : volumes mesurés, taux de rotation précisé (5.5), noms des départements, contrôle des médianes avec pandas |
+| 1.5 | 28/12/2026 | Phase 6 : 15 tests unitaires ajoutés pour les règles qui n'en avaient pas (sections 4.10, 5.9 et 5.10), dont les trois mesures calculées par Power BI |
 
 ### Sigles et codes utilisés
 
@@ -52,7 +54,7 @@ Les sigles et les codes utilisés dans ce document.
 | RG | Règle de gestion : règle de calcul ou de tri des ventes |
 | CH | Règle technique du chargement (couche raw) |
 | ST | Règle technique de la couche staging |
-| TU | Test unitaire : vérifie une seule règle sur un petit cas. La lettre donne la couche : R pour raw, S pour staging, D pour dwh |
+| TU | Test unitaire : vérifie une seule règle sur un petit cas. La lettre donne la couche : R pour raw, S pour staging, D pour dwh, P pour les mesures de Power BI |
 | TI | Test d'intégration : vérifie que les couches s'enchaînent bien |
 | PO | Point ouvert du cahier des charges |
 | PA | Point ouvert de l'architecture |
@@ -446,6 +448,15 @@ Une ligne par mutation écartée (RG-09).
 | TU-S09 | Une date au 15 mars 2022 | `semestre` = `2022-S1`, `trimestre` = `2022-T1` |
 | TU-S10 | Deux lancements successifs | Mêmes `id_mutation` et mêmes rejets |
 | TU-S11 | Une vente à Pierrefitte-sur-Seine (93059) avant la fusion | `code_insee` = `93066`, Saint-Denis |
+| TU-S12 | Une vente du 15 juin 2021, avant la période | Rejet RG-02 |
+| TU-S13 | Une vente sans prix, puis une vente à 0 € | Rejet RG-05 pour les deux |
+| TU-S14 | Un appartement de 8 m² | Rejet RG-06 |
+| TU-S15 | 41 ventes de 5 000 à 5 400 €/m² dans une même commune, plus une à 30 000 €/m² | Seules la moins chère et la plus chère sont rejetées (RG-08b) |
+| TU-S16 | 50 m² vendus 400 000 € | `prix_m2` = 8 000 (RG-11) |
+| TU-S17 | Logements de 0, 1, 3, 5 et 7 pièces | Classes `non renseigné`, `1`, `3`, `5 et plus`, `5 et plus` (RG-16) |
+| TU-S18 | Toutes les ventes rejetées des cas précédents | Chacune est dans `staging.rejets`, avec la même règle (RG-09) |
+
+Les tests TU-S12 à TU-S18 ont été ajoutés en phase 6, pour les règles qui n'avaient pas encore de test.
 
 ## 5. Couche `dwh`
 
@@ -468,15 +479,15 @@ erDiagram
 
 | Table | Rôle | Grain (une ligne =) | Lignes attendues |
 |---|---|---|---|
-| `dwh.fait_ventes` | Faits | une vente retenue | environ 645 500 |
+| `dwh.fait_ventes` | Faits | une vente retenue | 645 564 |
 | `dwh.dim_temps` | Dimension | un jour | 1 826 (1er juillet 2021 au 30 juin 2026) |
 | `dwh.dim_semestre` | Dimension | un semestre | 10 |
 | `dwh.dim_commune` | Dimension | une commune ou un arrondissement | 1 285 |
 | `dwh.dim_type_bien` | Dimension | un type de bien | 2 |
-| `dwh.agg_commune_semestre` | Agrégat | commune × semestre × type de bien | au plus 25 740 |
-| `dwh.agg_commune_risque` | Agrégat | commune × type de bien | au plus 2 574 |
+| `dwh.agg_commune_semestre` | Agrégat | commune × semestre × type de bien | 25 700 (toutes les combinaisons, même sans vente) |
+| `dwh.agg_commune_risque` | Agrégat | commune × type de bien | 2 570 |
 | `dwh.qualite_millesime` | Qualité | un millésime | 6 |
-| `dwh.qualite_rejets` | Qualité | millésime × département × règle | quelques centaines |
+| `dwh.qualite_rejets` | Qualité | millésime × département × règle | 284 |
 
 Aucune table du `dwh` ne contient d'adresse, de référence cadastrale ni de numéro de lot (EF-06, ENF-04, test TI-09).
 
@@ -527,11 +538,11 @@ Le modèle a donc un petit « flocon » : `dim_temps` est reliée à `dim_semest
 |---|---|---|
 | `code_insee` | `char(5)` | Clé primaire |
 | `nom` | `text` | COG |
-| `code_departement`, `nom_departement` | `text` | COG |
+| `code_departement`, `nom_departement` | `text` | COG pour le code ; les huit noms sont écrits dans le script, car ils ne changent pas |
 | `couronne` | `text` | `Paris`, `Petite couronne` (92, 93, 94) ou `Grande couronne` (77, 78, 91, 95) |
 | `codes_postaux` | `text` | Liste des codes postaux de la commune, pour la recherche (EF-20) |
 | `niveau_vie_median` | `numeric(10,0)` | Filosofi (K07), vide si absent |
-| `population` | `integer` | Populations légales |
+| `population` | `integer` | Populations de référence 2025, population municipale |
 | `nb_logements` | `integer` | Recensement (RG-20) |
 | `a_des_ventes` | `boolean` | Vrai si la commune a au moins une vente retenue (K13) |
 
@@ -547,7 +558,7 @@ Une ligne par commune, semestre et type de bien. Elle porte le prix « officiel 
 | `nb_ventes` | `integer` | Ventes du semestre (K02) |
 | `prix_m2_median` | `numeric(10,2)` | Médiane du semestre |
 | `prix_m2_q1`, `prix_m2_q3` | `numeric(10,2)` | 1er et 3e quartiles (K16) |
-| `nb_ventes_4s` | `integer` | Ventes des quatre derniers semestres, celui-ci compris |
+| `nb_ventes_4s` | `integer` | Ventes des quatre derniers semestres, celui-ci compris. Au début de la période, la fenêtre en compte moins : il n'y a pas de semestre avant 2021-S2 |
 | `prix_m2_median_4s` | `numeric(10,2)` | Médiane sur ces quatre semestres |
 | `prix_m2_affiche` | `numeric(10,2)` | Le prix à afficher : celui du semestre si `nb_ventes` ≥ 10, sinon celui des quatre semestres si `nb_ventes_4s` ≥ 10, sinon vide |
 | `base_prix` | `text` | `semestre`, `4 semestres` ou `insuffisant` : pilote le pictogramme et la mention « Données insuffisantes » (EF-03) |
@@ -560,19 +571,22 @@ Une ligne par commune et type de bien, pour la page Risque des garanties (Q7).
 | Colonne | Type | Calcul |
 |---|---|---|
 | `code_insee`, `id_type_bien` | | Clé primaire composée |
-| `nb_ventes_an` | `integer` | Ventes des deux derniers semestres |
-| `taux_rotation` | `numeric(6,3)` | `nb_ventes_an` ÷ `nb_logements` × 100 (RG-20, K14) |
+| `nb_ventes_an` | `integer` | Ventes du type de bien sur les deux derniers semestres |
+| `nb_ventes_an_commune` | `integer` | Ventes de la commune sur les deux derniers semestres, appartements et maisons |
+| `taux_rotation` | `numeric(6,3)` | `nb_ventes_an_commune` ÷ `nb_logements` × 100 (RG-20, K14) |
 | `volatilite` | `numeric(6,4)` | Écart-type des neuf évolutions semestrielles du prix médian, seulement si les dix semestres ont au moins 10 ventes, sinon vide (RG-21, K15) |
 | `evol_depuis_pic` | `numeric(6,4)` | Prix affiché du dernier semestre ÷ prix affiché de 2022-S2 - 1 (K05) |
 | `garantie_fragile` | `boolean` | Vrai si `taux_rotation` est dans le quart le plus bas et `volatilite` dans le quart le plus haut des communes du même département ; vide si la volatilité n'est pas calculable (RG-23, K18) |
 
-Le taux de rotation se calcule pour l'ensemble des logements de la commune, pas par type de bien, comme le demande RG-20. Le fichier retenu en phase 5 donne aussi les maisons et les appartements séparément : un taux par type de bien reste possible plus tard.
+Le taux de rotation se calcule pour l'ensemble des ventes et des logements de la commune, pas par type de bien, comme le demande RG-20 : la même valeur figure sur la ligne Appartement et sur la ligne Maison. Le classement en garantie fragile se fait, lui, par type de bien, puisque la volatilité dépend du type. Le fichier retenu en phase 5 donne aussi les maisons et les appartements séparément : un taux par type de bien reste possible plus tard.
 
 ### 5.6 Tables de qualité
 
 **`dwh.qualite_millesime`** : par millésime, le nombre de lignes brutes, de mutations reconstruites, de ventes retenues et de rejets, la date de publication du fichier et la date du dernier chargement réussi (EF-40, EF-43).
 
 **`dwh.qualite_rejets`** : nombre de mutations rejetées par millésime, département et règle (EF-41, K12).
+
+Les deux tables sont créées par le script `60_dwh_agregats.sql`. Le mois de publication des fichiers DVF est un paramètre du notebook `03_dwh.ipynb`.
 
 ### 5.7 Où chaque indicateur est calculé
 
@@ -618,3 +632,23 @@ Ce choix remplace l'idée de la note de cadrage, qui prévoyait les coordonnées
 | TU-D06 | Commune avec un semestre à moins de 10 ventes | `volatilite` vide, `garantie_fragile` vide |
 | TU-D07 | `dim_semestre` | 10 lignes, `est_pic` vrai pour 2022-S2 seulement |
 | TU-D08 | Colonnes du `dwh` | Aucune colonne d'adresse, de parcelle ou de lot |
+| TU-D09 | `evol_prix_n1` recalculée avec pandas sur toutes les lignes | Aucun écart (RG-14) |
+| TU-D10 | `taux_rotation` recalculé sur toutes les communes | Aucun écart (RG-20) |
+| TU-D11 | `volatilite` recalculée sur toutes les communes | Aucun écart ; vide si un semestre a moins de 10 ventes (RG-21) |
+| TU-D12 | `garantie_fragile` recalculée avec les quartiles de chaque département | Aucun écart (RG-23) |
+| TU-D13 | `evol_depuis_pic` recalculée | Aucun écart ; vide si le pic ou le dernier semestre a moins de 10 ventes (RG-19 bis) |
+
+Les tests TU-D09 à TU-D13 ont été ajoutés en phase 6. Comme TU-D03 à TU-D06, ils vérifient la règle sur toutes les lignes, avec une autre méthode que le SQL.
+
+### 5.10 Tests des mesures Power BI (phase 6)
+
+Trois règles sont calculées en DAX : elles ne peuvent pas être testées depuis la base. Le notebook de la phase 6 calcule en SQL la valeur que Power BI doit afficher pour trois communes de Seine-Saint-Denis, appartements, dernier semestre. La comparaison se fait à l'écran.
+
+| Id | Test | Résultat attendu |
+|---|---|---|
+| TU-P01 | Indice d'accessibilité de trois communes | Valeur affichée = prix médian × 60 ÷ (niveau de vie × 1,5) (RG-13) |
+| TU-P02 | Prix après une baisse de 10 %, 15 % et 20 % | Valeur affichée = prix médian × (1 − baisse) (RG-22) |
+| TU-P03 | Indicateur « En rattrapage », dont une commune où il vaut « Oui » | Même réponse que le calcul SQL (RG-12) |
+| Contrôle | Médianes de `agg_commune_semestre` recalculées avec pandas | Identiques au centime près |
+
+En phase 5, les tests TU-D03 à TU-D06 sont vérifiés sur toutes les lignes des agrégats, et pas seulement sur un exemple.

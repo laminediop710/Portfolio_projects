@@ -4,7 +4,7 @@ Entrepôt PostgreSQL et rapport Power BI construits à partir des fichiers bruts
 
 **Client fictif** : la direction du crédit immobilier d'une banque régionale. Elle veut savoir où les prix montent ou baissent, quelles communes restent accessibles pour un ménage au revenu médian, et où un bien financé serait une garantie fragile (marché peu liquide ou prix volatils).
 
-> Projet en cours : phases 0 à 5 terminées. Ce README sera complété en phase 10 (architecture, captures, résultats, procédure de relance).
+> Projet en cours : phases 0 à 5 terminées, phase 6 (tests unitaires) faite. Ce README sera complété en phase 10 (architecture, captures, résultats, procédure de relance).
 
 ## Sigles et codes utilisés
 
@@ -26,7 +26,7 @@ Les sigles et les codes utilisés dans les documents du projet.
 | RG | Règle de gestion : règle de calcul ou de tri des ventes |
 | CH | Règle technique du chargement (couche raw) |
 | ST | Règle technique de la couche staging |
-| TU | Test unitaire : vérifie une seule règle sur un petit cas. La lettre donne la couche : R pour raw, S pour staging, D pour dwh |
+| TU | Test unitaire : vérifie une seule règle sur un petit cas. La lettre donne la couche : R pour raw, S pour staging, D pour dwh, P pour les mesures de Power BI |
 | TI | Test d'intégration : vérifie que les couches s'enchaînent bien |
 | PO | Point ouvert du cahier des charges |
 | PA | Point ouvert de l'architecture |
@@ -54,7 +54,7 @@ Ces chiffres sont provisoires : ils seront recalculés dans l'entrepôt et contr
 | [`06_etl/`](06_etl/) | 5 | Notebooks de téléchargement et de chargement, couche par couche (raw, staging, dwh) et contours des communes | Fait |
 | [`07_sql/`](07_sql/) | 5 | Transformations SQL raw → staging → dwh | Fait |
 | [`08_powerbi/`](08_powerbi/) | 5 | [Rapport Power BI](08_powerbi/README.md) au format PBIP : cinq pages et une infobulle | Fait |
-| `09_tests/` | 6 à 8 | Tests unitaires, d'intégration et de validation | À faire |
+| [`09_tests/`](09_tests/) | 6 à 8 | [Tests unitaires](09_tests/README.md) : 42 tests, chaque règle de gestion couverte ; tests d'intégration et de validation à venir | Phase 6 faite |
 | `10_recette/` | 9 | Cahier de recette | À faire |
 | `data/` | | Vide sur GitHub (voir [data/README.md](data/README.md)) | |
 

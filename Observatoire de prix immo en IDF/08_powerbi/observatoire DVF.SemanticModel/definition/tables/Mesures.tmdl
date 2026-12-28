@@ -284,6 +284,37 @@ table Mesures
 		displayFolder: 5. Qualité des données
 		lineageTag: fbf78074-8140-4512-bb79-48ee9915f304
 
+	/// Texte complet de la règle de gestion survolée dans l'entonnoir des rejets (infobulle de la page Qualité).
+	measure 'Règle de rejet' =
+			SWITCH(
+			    SELECTEDVALUE('dwh qualite_rejets'[regle]),  // règle survolée dans l'entonnoir
+			    "RG-01", "RG-01 : seules les mutations de nature « Vente » sont retenues. Les ventes en l'état futur d'achèvement (VEFA) sont écartées.",  // texte de la règle RG-01
+			    "RG-04", "RG-04 : une mutation est retenue si elle porte sur exactement un appartement ou une maison. Les dépendances (garage, cave) sont acceptées ; plusieurs logements ou un local commercial entraînent le rejet.",  // texte de la règle RG-04
+			    "RG-05", "RG-05 : la valeur foncière doit être renseignée et strictement positive.",  // texte de la règle RG-05
+			    "RG-06", "RG-06 : la surface réelle bâtie du logement doit être d'au moins 9 m².",  // texte de la règle RG-06
+			    "RG-08a", "RG-08a : le prix au m² doit être d'au moins 500 €/m².",  // texte de la règle RG-08a
+			    "RG-08b", "RG-08b : le prix au m² doit être compris entre le 1er et le 99e centile de son département, de son type de bien et de son millésime. En dehors, la vente est rejetée comme valeur aberrante.",  // texte de la règle RG-08b
+			    BLANK()  // plusieurs règles ou aucune : pas de texte
+			)
+		displayFolder: 5. Qualité des données
+		lineageTag: 929c0a79-10dd-472e-bd1d-6d51a06b56ea
+
+	/// Nombre de mutations écartées par la règle survolée, sur les filtres de la page.
+	measure 'Mutations rejetées' = SUM('dwh qualite_rejets'[mutations_rejetees])
+		formatString: #,0
+		displayFolder: 5. Qualité des données
+		lineageTag: 28e78a75-f970-4fba-a175-9ca6b5263d58
+
+	/// Rejets de la règle survolée rapportés à ceux de la première barre de l'entonnoir (la règle qui rejette le plus).
+	measure '% du premier rejet' =
+			DIVIDE(
+			    [Mutations rejetées],  // rejets de la règle survolée
+			    MAXX(ALLSELECTED('dwh qualite_rejets'[regle]), [Mutations rejetées])  // rejets de la première barre
+			)
+		formatString: 0.0 %
+		displayFolder: 5. Qualité des données
+		lineageTag: cabf0ed3-81f5-4258-812f-52cee2d4a755
+
 	/// K13 : communes avec des ventes retenues mais sans niveau de vie Filosofi (EF-44).
 	measure 'Nb communes sans revenu' = CALCULATE(COUNTROWS('dwh dim_commune'), 'dwh dim_commune'[a_des_ventes] = TRUE(), ISBLANK('dwh dim_commune'[niveau_vie_median]))
 		formatString: #,0

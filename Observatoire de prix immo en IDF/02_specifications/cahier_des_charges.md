@@ -9,8 +9,8 @@
 | Document de référence | Note de cadrage, version 1.3 du 27 décembre 2026 |
 | Documents associés | [Catalogue des indicateurs](catalogue_kpi.xlsx), [maquettes du rapport](maquettes/) |
 | Rédigé par | Mouhamadou Lamine Diop, Data Analyst BI |
-| Version | 1.3 |
-| Date | 27 décembre 2026 |
+| Version | 1.4 |
+| Date | 28 décembre 2026 |
 | Statut | À valider par le commanditaire |
 
 > Ce projet est un cas d'étude réalisé pour un portfolio. Le client est fictif, les données sont réelles et publiques.
@@ -23,6 +23,7 @@
 | 1.1 | 14/12/2026 | Décisions issues de l'exploration (phase 2) : période et granularité semestrielle (RG-02, RG-14), lignes identiques conservées (RG-07), plancher de 500 €/m² (RG-08), repli sur quatre semestres (RG-10), identifiant de mutation reconstruit (RG-17), rechargement complet (ENF-01). Points ouverts PO-1, PO-2 et PO-4 tranchés. |
 | 1.2 | 16/12/2026 | Question Q7 et page « Risque des garanties » (EF-50 à EF-55) : liquidité, volatilité, dispersion des prix et scénarios de baisse (RG-20 à RG-23). Point ouvert PO-5 sur le parc de logements. |
 | 1.3 | 27/12/2026 | Points ouverts PO-3 et PO-5 tranchés après le chargement des fichiers de l'INSEE (phase 5). Renvoi à la note de cadrage v1.3. |
+| 1.4 | 28/12/2026 | Règle RG-19 bis écrite : elle était appliquée dans le SQL et dans Power BI depuis la phase 5, sans figurer dans ce document. |
 
 ### Sigles et codes utilisés
 
@@ -180,6 +181,7 @@ Ces règles déterminent quelles ventes entrent dans les calculs et comment les 
 | RG-15 | Pour Paris, l'analyse se fait par arrondissement (codes INSEE 75101 à 75120). |
 | RG-16 | Le nombre de pièces est regroupé en 5 classes : 1, 2, 3, 4, 5 et plus. |
 | RG-19 | Le pic de référence de Q1 est le 2e semestre 2022, semestre où le prix médian au m² des appartements franciliens est le plus haut de la période (5 940 €/m²). |
+| RG-19 bis | La baisse depuis le pic compare le prix du 2e semestre 2022 à celui du dernier semestre disponible. Chacun des deux prix doit reposer sur au moins 10 ventes dans son propre semestre : le repli sur quatre semestres de RG-10 ne s'applique pas ici, car il comparerait deux périodes de longueurs différentes. Sinon, la baisse n'est pas affichée. |
 | RG-20 | Taux de rotation des logements d'une commune = nombre de ventes retenues sur les deux derniers semestres (un an) ÷ nombre de logements de la commune (recensement INSEE) × 100. Il mesure la liquidité du marché : plus il est élevé, plus un bien se revend facilement. |
 | RG-21 | Volatilité du prix d'une commune = écart-type des évolutions semestrielles du prix médian au m² sur la période. Elle n'est calculée que si chaque semestre respecte RG-10 ; sinon, elle n'est pas affichée. Dispersion des prix = (3e quartile - 1er quartile) ÷ médiane des prix au m² de la période sélectionnée, soumise à RG-10. |
 | RG-22 | Prix après choc = prix médian × (1 - choc). Le choc est un paramètre choisi parmi 0 %, 10 %, 15 % et 20 %. |
