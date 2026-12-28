@@ -1,0 +1,88 @@
+table 'dwh fait_ventes'
+	lineageTag: c6ca9f3a-1614-4fba-bb95-403a02a87c0b
+
+	column id_vente
+		dataType: int64
+		formatString: 0
+		lineageTag: 75e3206e-4127-4821-ab65-ecee5afcd7d5
+		summarizeBy: none
+		sourceColumn: id_vente
+
+		annotation SummarizationSetBy = User
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 688d977d-5c45-43a8-b436-d84527cfd4ba
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_insee
+		dataType: string
+		lineageTag: 1af3ceed-c9b8-4c0d-b8ee-803c83ab87f8
+		summarizeBy: none
+		sourceColumn: code_insee
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_type_bien
+		dataType: int64
+		formatString: 0
+		lineageTag: 8df0fa56-0bb1-4475-b49b-1015354abda1
+		summarizeBy: none
+		sourceColumn: id_type_bien
+
+		annotation SummarizationSetBy = Automatic
+
+	column classe_pieces
+		dataType: string
+		lineageTag: 4202607f-ca68-48e5-8714-18342b90efcc
+		summarizeBy: none
+		sourceColumn: classe_pieces
+
+		annotation SummarizationSetBy = Automatic
+
+	column surface_reelle_bati
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c37c537-f7ba-43df-8727-bb0146ab9ee8
+		summarizeBy: none
+		sourceColumn: surface_reelle_bati
+
+		annotation SummarizationSetBy = User
+
+	column valeur_fonciere
+		dataType: double
+		lineageTag: 8cb0fd02-b3e1-4039-8528-0f498179b3b9
+		summarizeBy: none
+		sourceColumn: valeur_fonciere
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prix_m2
+		dataType: double
+		lineageTag: c1d812a6-3b9e-4ac4-abb3-e8fd8e923ca4
+		summarizeBy: none
+		sourceColumn: prix_m2
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'dwh fait_ventes' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "observatoire_dvf"),
+				    dwh_fait_ventes = Source{[Schema="dwh",Item="fait_ventes"]}[Data]
+				in
+				    dwh_fait_ventes
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

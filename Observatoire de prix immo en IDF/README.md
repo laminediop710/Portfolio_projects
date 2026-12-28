@@ -4,7 +4,7 @@ Entrepôt PostgreSQL et rapport Power BI construits à partir des fichiers bruts
 
 **Client fictif** : la direction du crédit immobilier d'une banque régionale. Elle veut savoir où les prix montent ou baissent, quelles communes restent accessibles pour un ménage au revenu médian, et où un bien financé serait une garantie fragile (marché peu liquide ou prix volatils).
 
-> Projet en cours : phases 0 à 4 terminées. Ce README sera complété en phase 10 (architecture, captures, résultats, procédure de relance).
+> Projet en cours : phases 0 à 5 terminées. Ce README sera complété en phase 10 (architecture, captures, résultats, procédure de relance).
 
 ## Sigles et codes utilisés
 
@@ -51,9 +51,9 @@ Ces chiffres sont provisoires : ils seront recalculés dans l'entrepôt et contr
 | [`03_exploration/`](03_exploration/) | 2 | [Notebook de profilage](03_exploration/profilage.ipynb), [dictionnaire de données](03_exploration/dictionnaire_donnees.xlsx) | Fait |
 | [`04_architecture/`](04_architecture/) | 3 | [Document d'architecture](04_architecture/architecture.md) : schéma du flux, choix techniques, organisation de la base | Fait |
 | [`05_conception/`](05_conception/) | 4 | [Conception détaillée](05_conception/conception_detaillee.md) : tables, règles de gestion et tests ; [schéma du modèle en étoile](05_conception/modele_etoile_dwh.png) | Fait |
-| `06_etl/` | 5 | Scripts Python de téléchargement et de chargement | À faire |
-| `07_sql/` | 5 | Transformations SQL raw → staging → dwh | À faire |
-| `08_powerbi/` | 5 | Rapport Power BI (format PBIP) | À faire |
+| [`06_etl/`](06_etl/) | 5 | Notebooks de téléchargement et de chargement, couche par couche (raw, staging, dwh) et contours des communes | Fait |
+| [`07_sql/`](07_sql/) | 5 | Transformations SQL raw → staging → dwh | Fait |
+| [`08_powerbi/`](08_powerbi/) | 5 | [Rapport Power BI](08_powerbi/README.md) au format PBIP : cinq pages et une infobulle | Fait |
 | `09_tests/` | 6 à 8 | Tests unitaires, d'intégration et de validation | À faire |
 | `10_recette/` | 9 | Cahier de recette | À faire |
 | `data/` | | Vide sur GitHub (voir [data/README.md](data/README.md)) | |

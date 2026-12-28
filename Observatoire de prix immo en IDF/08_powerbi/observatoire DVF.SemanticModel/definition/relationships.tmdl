@@ -1,0 +1,59 @@
+relationship da9cc57a-3737-371c-6f76-4bdb9d11c72f
+	fromColumn: 'dwh fait_ventes'.date_key
+	toColumn: 'dwh dim_temps'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 64d0168e-67a9-0bfb-31d6-3055ddf601f3
+	fromColumn: 'dwh fait_ventes'.code_insee
+	toColumn: 'dwh dim_commune'.code_insee
+
+	annotation PBI_IsFromSource = FS
+
+relationship 45d0d172-2fa2-66d7-352d-a49ad08a8fcb
+	fromColumn: 'dwh fait_ventes'.id_type_bien
+	toColumn: 'dwh dim_type_bien'.id_type_bien
+
+	annotation PBI_IsFromSource = FS
+
+relationship 1399177a-15d3-79b5-84df-01b19164c21d
+	fromColumn: 'dwh dim_temps'.semestre
+	toColumn: 'dwh dim_semestre'.semestre
+
+	annotation PBI_IsFromSource = FS
+
+relationship ff7a20bf-7022-c1ce-859c-eeacd900cb59
+	fromColumn: 'dwh agg_commune_semestre'.semestre
+	toColumn: 'dwh dim_semestre'.semestre
+
+	annotation PBI_IsFromSource = FS
+
+relationship ad553896-9794-c9b2-b4a3-04e878dd6d19
+	fromColumn: 'dwh agg_commune_semestre'.id_type_bien
+	toColumn: 'dwh dim_type_bien'.id_type_bien
+
+	annotation PBI_IsFromSource = FS
+
+relationship aced7f6d-327c-658f-61b5-2ffde71e35af
+	fromColumn: 'dwh agg_commune_risque'.code_insee
+	toColumn: 'dwh dim_commune'.code_insee
+
+	annotation PBI_IsFromSource = FS
+
+relationship 77a68e2a-04f4-53cc-625a-c146826d37f0
+	fromColumn: 'dwh agg_commune_risque'.id_type_bien
+	toColumn: 'dwh dim_type_bien'.id_type_bien
+
+	annotation PBI_IsFromSource = FS
+
+relationship 6bc93329-0b4d-7afb-90dc-7a762cde570f
+	fromColumn: 'dwh agg_commune_semestre'.code_insee
+	toColumn: 'dwh dim_commune'.code_insee
+
+	annotation PBI_IsFromSource = FS
+
+relationship 48efa3b3-c460-49e7-9c5d-a1b8538f2745
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Code postal'.code_insee
+	toColumn: 'dwh dim_commune'.code_insee
+

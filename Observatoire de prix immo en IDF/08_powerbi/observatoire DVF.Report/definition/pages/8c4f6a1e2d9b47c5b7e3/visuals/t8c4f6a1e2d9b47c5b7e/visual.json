@@ -1,0 +1,83 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "t8c4f6a1e2d9b47c5b7e",
+  "position": {
+    "x": 290,
+    "y": 18,
+    "z": 8000,
+    "height": 96,
+    "width": 1600,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Observatoire ",
+                    "textStyle": {
+                      "fontSize": "24pt",
+                      "color": "#3B3B3B",
+                      "fontFamily": "Georgia"
+                    }
+                  },
+                  {
+                    "value": "des prix immobiliers",
+                    "textStyle": {
+                      "fontSize": "24pt",
+                      "color": "#E8957A",
+                      "fontFamily": "Georgia"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Île-de-France · Qualité des données",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#6B6B6B"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Les chiffres sont-ils fiables ? Volumes chargés, rejets par règle, prix calculés sur 4 semestres, dates de mise à jour.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#B5603F"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

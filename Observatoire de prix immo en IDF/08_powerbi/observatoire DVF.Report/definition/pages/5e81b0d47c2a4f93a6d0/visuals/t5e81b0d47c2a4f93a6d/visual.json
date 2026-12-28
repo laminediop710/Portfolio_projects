@@ -1,0 +1,83 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "t5e81b0d47c2a4f93a6d",
+  "position": {
+    "x": 290,
+    "y": 18,
+    "z": 8000,
+    "height": 96,
+    "width": 1600,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Observatoire ",
+                    "textStyle": {
+                      "fontSize": "24pt",
+                      "color": "#3B3B3B",
+                      "fontFamily": "Georgia"
+                    }
+                  },
+                  {
+                    "value": "des prix immobiliers",
+                    "textStyle": {
+                      "fontSize": "24pt",
+                      "color": "#E8957A",
+                      "fontFamily": "Georgia"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Île-de-France · Risque des garanties",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#6B6B6B"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Répond à : Q7 Où une garantie est-elle fragile, et que vaudrait-elle après une baisse de 10, 15 ou 20 % ?",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#B5603F"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

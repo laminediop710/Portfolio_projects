@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 76.103989950900342,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 50,
+            "y": -50
+          },
+          "nodeIndex": "dwh agg_commune_risque",
+          "nodeLineageTag": "7bfeceec-ab0b-40e5-8f15-92f4f2844db2",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 782.31482909155045,
+            "y": 56.908602165838829
+          },
+          "nodeIndex": "dwh agg_commune_semestre",
+          "nodeLineageTag": "979dd3d2-c4a1-4341-abf2-6a6bd4013194",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 336.99535369802504,
+            "y": 178.56526109521508
+          },
+          "nodeIndex": "dwh dim_commune",
+          "nodeLineageTag": "691b7ae6-f1a2-43d0-a18c-cbad962af51a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1078.0034482872079,
+            "y": 18.624752961464765
+          },
+          "nodeIndex": "dwh dim_semestre",
+          "nodeLineageTag": "fd9d41a1-1d28-4ab5-8a3e-f238509a0a7b",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 920.88577506965191,
+            "y": 410.3364339378611
+          },
+          "nodeIndex": "dwh dim_temps",
+          "nodeLineageTag": "8caf95bc-3de0-448a-9696-8d177e72c7af",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 470.21476826964329,
+            "y": -2.1974768244480174
+          },
+          "nodeIndex": "dwh dim_type_bien",
+          "nodeLineageTag": "e40bd2f1-94a8-41b3-91a7-c0d3a6c9f051",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 623.98027184646639,
+            "y": 410.4853871892077
+          },
+          "nodeIndex": "dwh fait_ventes",
+          "nodeLineageTag": "c6ca9f3a-1614-4fba-bb95-403a02a87c0b",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1314.6247931583964,
+            "y": 314.89601390132646
+          },
+          "nodeIndex": "dwh qualite_millesime",
+          "nodeLineageTag": "21632f69-d070-4f1d-ab6f-75042c21a8eb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1336.488849276679,
+            "y": 72.480054097725088
+          },
+          "nodeIndex": "dwh qualite_rejets",
+          "nodeLineageTag": "ea6ea780-2ad0-46fa-b23b-b7648e41d404",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 8
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 70.955543900968834,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

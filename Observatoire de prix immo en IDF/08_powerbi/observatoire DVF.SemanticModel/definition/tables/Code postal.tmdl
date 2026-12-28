@@ -1,0 +1,25 @@
+/// Un code postal par ligne, avec sa commune : sert au filtre « Commune › Code postal » de la Fiche commune. Les codes viennent de la colonne codes_postaux de dim_commune (séparés par une virgule). Les ventes restent rattachées à la commune : choisir un code postal affiche les chiffres de toute sa commune.
+table 'Code postal'
+	lineageTag: 05ffa193-3096-4848-8b74-9271abb23f2a
+
+	column code_insee
+		dataType: string
+		isHidden
+		lineageTag: 84bb412a-d90f-4c25-b452-d351e39a39fc
+		summarizeBy: none
+		sourceColumn: [code_insee]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Code postal'
+		dataType: string
+		lineageTag: 9008c08c-0bfa-4c78-a484-2b23be2485cb
+		summarizeBy: none
+		sourceColumn: [Code postal]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Code postal' = calculated
+		mode: import
+		source = VAR Communes = SELECTCOLUMNS(FILTER('dwh dim_commune', 'dwh dim_commune'[codes_postaux] <> ""), "code_insee", 'dwh dim_commune'[code_insee], "Liste", SUBSTITUTE('dwh dim_commune'[codes_postaux], ", ", "|")) RETURN SELECTCOLUMNS(GENERATE(Communes, GENERATESERIES(1, PATHLENGTH([Liste]))), "code_insee", [code_insee], "Code postal", PATHITEM([Liste], [Value]))
+

@@ -1,0 +1,90 @@
+table 'dwh agg_commune_risque'
+	lineageTag: 7bfeceec-ab0b-40e5-8f15-92f4f2844db2
+
+	column code_insee
+		dataType: string
+		lineageTag: 2ebc82a8-ba55-4e79-8adb-561c5e7a3f0b
+		summarizeBy: none
+		sourceColumn: code_insee
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_type_bien
+		dataType: int64
+		formatString: 0
+		lineageTag: d9695678-5291-46ec-9ace-97b7fc3c53d6
+		summarizeBy: none
+		sourceColumn: id_type_bien
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_ventes_an
+		dataType: int64
+		formatString: 0
+		lineageTag: 643d7fa5-77e8-4762-9524-3464ad71f43a
+		summarizeBy: none
+		sourceColumn: nb_ventes_an
+
+		annotation SummarizationSetBy = User
+
+	column nb_ventes_an_commune
+		dataType: int64
+		formatString: 0
+		lineageTag: b52d6472-4607-483e-9576-aea3ca371c24
+		summarizeBy: none
+		sourceColumn: nb_ventes_an_commune
+
+		annotation SummarizationSetBy = User
+
+	column taux_rotation
+		dataType: double
+		lineageTag: 1328a707-9f65-469e-b1e3-b59f4a165a20
+		summarizeBy: none
+		sourceColumn: taux_rotation
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column volatilite
+		dataType: double
+		lineageTag: 8e352da9-4786-464f-bea6-493dcd365a18
+		summarizeBy: none
+		sourceColumn: volatilite
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column evol_depuis_pic
+		dataType: double
+		lineageTag: 9952fc76-2738-40ab-9c6d-fe66f801462b
+		summarizeBy: none
+		sourceColumn: evol_depuis_pic
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column garantie_fragile
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 97b89e2c-c9e3-4436-a120-a8ff8b2667a2
+		summarizeBy: none
+		sourceColumn: garantie_fragile
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh agg_commune_risque' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "observatoire_dvf"),
+				    dwh_agg_commune_risque = Source{[Schema="dwh",Item="agg_commune_risque"]}[Data]
+				in
+				    dwh_agg_commune_risque
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

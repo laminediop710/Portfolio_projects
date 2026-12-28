@@ -1,0 +1,18 @@
+/// Scénarios de baisse des prix proposés dans le segment de la page Risque des garanties (RG-22)
+table 'Scénarios choc'
+	lineageTag: 757cdf3d-503e-4440-b216-a74fbe9d5573
+
+	column Choc
+		dataType: double
+		formatString: 0 %
+		lineageTag: 085ec7e3-a2ee-4865-b010-216b12bc7fce
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Choc]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Scénarios choc' = calculated
+		mode: import
+		source = DATATABLE("Choc", DOUBLE, {{0}, {0.1}, {0.15}, {0.2}})
+

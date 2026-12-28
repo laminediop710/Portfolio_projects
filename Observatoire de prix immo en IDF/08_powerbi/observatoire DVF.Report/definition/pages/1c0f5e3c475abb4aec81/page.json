@@ -1,0 +1,72 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "1c0f5e3c475abb4aec81",
+  "displayName": "Fiche commune",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'fond_page2.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "fond_page2.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fill'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "s01c0f5e3c475abb4aec",
+      "target": "68f92c0181d34a928361",
+      "type": "NoFilter"
+    },
+    {
+      "source": "s01c0f5e3c475abb4aec",
+      "target": "3496c6caa1af4bc1933e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "s21c0f5e3c475abb4aec",
+      "target": "6b99f0b19fe944c6b3d6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e953955d8a47481cb12d",
+      "target": "87690e471e864f38a227",
+      "type": "NoFilter"
+    }
+  ]
+}

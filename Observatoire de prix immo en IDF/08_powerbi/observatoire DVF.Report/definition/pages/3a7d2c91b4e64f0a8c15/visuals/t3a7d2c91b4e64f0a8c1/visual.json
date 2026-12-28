@@ -1,0 +1,83 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "t3a7d2c91b4e64f0a8c1",
+  "position": {
+    "x": 290,
+    "y": 18,
+    "z": 8000,
+    "height": 96,
+    "width": 1600,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Observatoire ",
+                    "textStyle": {
+                      "fontSize": "24pt",
+                      "color": "#3B3B3B",
+                      "fontFamily": "Georgia"
+                    }
+                  },
+                  {
+                    "value": "des prix immobiliers",
+                    "textStyle": {
+                      "fontSize": "24pt",
+                      "color": "#E8957A",
+                      "fontFamily": "Georgia"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Île-de-France · Accessibilité",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#6B6B6B"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Répond à : Q3 Combien d'années de revenu pour 60 m² ? · Q4 Quelles communes abordables commencent à monter ? · Q6 Quel budget ?",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#B5603F"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

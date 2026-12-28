@@ -1,0 +1,78 @@
+table 'dwh dim_semestre'
+	lineageTag: fd9d41a1-1d28-4ab5-8a3e-f238509a0a7b
+
+	column semestre
+		dataType: string
+		lineageTag: 3c6be9b9-8add-4f1d-8747-66fa830c74c0
+		summarizeBy: none
+		sourceColumn: semestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f11048d-ad6c-43c7-9e13-3eb7840cf1b1
+		summarizeBy: none
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = User
+
+	column numero
+		dataType: int64
+		formatString: 0
+		lineageTag: 79537bd3-747f-4b7e-91a2-7f5c5050fa91
+		summarizeBy: none
+		sourceColumn: numero
+
+		annotation SummarizationSetBy = User
+
+	column ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: 056ffc53-4c0a-46c9-8c00-5e774b309705
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = User
+
+	column annee_complete
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 26e6943f-7ca9-463f-bbbf-ad1d0cadf070
+		summarizeBy: none
+		sourceColumn: annee_complete
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_pic
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0964a1ad-d163-4847-9e69-2a16b21510e9
+		summarizeBy: none
+		sourceColumn: est_pic
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_dernier
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: efb3f7e0-7f81-4fb2-b301-a2f85bf167ee
+		summarizeBy: none
+		sourceColumn: est_dernier
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dim_semestre' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "observatoire_dvf"),
+				    dwh_dim_semestre = Source{[Schema="dwh",Item="dim_semestre"]}[Data]
+				in
+				    dwh_dim_semestre
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

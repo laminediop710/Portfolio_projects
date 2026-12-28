@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "e9e4df089ccb45a3aa54",
+  "position": {
+    "x": 290,
+    "y": 248,
+    "z": 1000,
+    "height": 360,
+    "width": 1000,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dwh qualite_millesime"
+                    }
+                  },
+                  "Property": "millesime"
+                }
+              },
+              "queryRef": "dwh qualite_millesime.millesime",
+              "nativeQueryRef": "millesime",
+              "displayName": "Millésime"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dwh qualite_millesime"
+                    }
+                  },
+                  "Property": "lignes_idf"
+                }
+              },
+              "queryRef": "dwh qualite_millesime.lignes_idf",
+              "nativeQueryRef": "lignes_idf",
+              "displayName": "Lignes brutes (IDF)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dwh qualite_millesime"
+                    }
+                  },
+                  "Property": "mutations"
+                }
+              },
+              "queryRef": "dwh qualite_millesime.mutations",
+              "nativeQueryRef": "mutations",
+              "displayName": "Mutations"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dwh qualite_millesime"
+                    }
+                  },
+                  "Property": "ventes_retenues"
+                }
+              },
+              "queryRef": "dwh qualite_millesime.ventes_retenues",
+              "nativeQueryRef": "ventes_retenues",
+              "displayName": "Ventes retenues"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dwh qualite_millesime"
+                    }
+                  },
+                  "Property": "lignes_rejetees"
+                }
+              },
+              "queryRef": "dwh qualite_millesime.lignes_rejetees",
+              "nativeQueryRef": "lignes_rejetees",
+              "displayName": "Lignes rejetées"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dwh qualite_millesime"
+                  }
+                },
+                "Property": "millesime"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Volumes par millésime'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

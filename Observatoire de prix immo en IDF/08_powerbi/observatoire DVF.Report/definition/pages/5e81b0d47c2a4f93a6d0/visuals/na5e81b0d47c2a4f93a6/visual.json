@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "na5e81b0d47c2a4f93a6",
+  "position": {
+    "x": 290,
+    "y": 1024,
+    "z": 120,
+    "height": 34,
+    "width": 1600,
+    "tabOrder": 120
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Données insuffisantes : valeur non calculée, faute de ventes suffisantes (moins de 10 ventes sur la période comparée, RG-10) ou de revenu publié par l'Insee. Les cases vides des tableaux et les communes grises ont la même cause.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#8A8A8A"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

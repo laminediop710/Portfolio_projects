@@ -1,0 +1,203 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "7bafb279ec504ebeb335",
+  "position": {
+    "x": 290,
+    "y": 622,
+    "z": 1000,
+    "height": 398,
+    "width": 1000,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dwh dim_commune"
+                    }
+                  },
+                  "Property": "nom"
+                }
+              },
+              "queryRef": "dwh dim_commune.nom",
+              "nativeQueryRef": "nom",
+              "displayName": "Commune"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dwh dim_type_bien"
+                    }
+                  },
+                  "Property": "libelle"
+                }
+              },
+              "queryRef": "dwh dim_type_bien.libelle",
+              "nativeQueryRef": "libelle",
+              "displayName": "Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dwh agg_commune_semestre"
+                    }
+                  },
+                  "Property": "base_prix"
+                }
+              },
+              "queryRef": "dwh agg_commune_semestre.base_prix",
+              "nativeQueryRef": "base_prix",
+              "displayName": "Base du prix"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dwh agg_commune_semestre"
+                    }
+                  },
+                  "Property": "nb_ventes"
+                }
+              },
+              "queryRef": "dwh agg_commune_semestre.nb_ventes",
+              "nativeQueryRef": "nb_ventes",
+              "displayName": "Ventes du semestre"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dwh agg_commune_semestre"
+                    }
+                  },
+                  "Property": "nb_ventes_4s"
+                }
+              },
+              "queryRef": "dwh agg_commune_semestre.nb_ventes_4s",
+              "nativeQueryRef": "nb_ventes_4s",
+              "displayName": "Ventes sur 4 semestres"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dwh dim_commune"
+                  }
+                },
+                "Property": "nom"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Communes au prix calculé sur 4 semestres ou non affiché'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "d158e6c7466d4ef9946f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dwh agg_commune_semestre"
+              }
+            },
+            "Property": "base_prix"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "dwh agg_commune_semestre",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "base_prix"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'4 semestres'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'insuffisant'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

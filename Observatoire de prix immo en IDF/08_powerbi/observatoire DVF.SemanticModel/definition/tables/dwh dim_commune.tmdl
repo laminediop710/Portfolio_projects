@@ -1,0 +1,101 @@
+table 'dwh dim_commune'
+	lineageTag: 691b7ae6-f1a2-43d0-a18c-cbad962af51a
+
+	column code_insee
+		dataType: string
+		lineageTag: 7561a80f-2aa0-4b9f-80c4-6b01f1cf0786
+		summarizeBy: none
+		sourceColumn: code_insee
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom
+		dataType: string
+		lineageTag: 0bb21633-ca81-401b-9e9c-a8b3b499b905
+		summarizeBy: none
+		sourceColumn: nom
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_departement
+		dataType: string
+		lineageTag: 19eb349d-16ac-42df-892d-e7a692acf6ec
+		summarizeBy: none
+		sourceColumn: code_departement
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_departement
+		dataType: string
+		lineageTag: c89d34ab-d8e3-4e1e-a079-6a497899b784
+		summarizeBy: none
+		sourceColumn: nom_departement
+
+		annotation SummarizationSetBy = Automatic
+
+	column couronne
+		dataType: string
+		lineageTag: 9b315478-f80e-4dda-9473-89c1f249bfb7
+		summarizeBy: none
+		sourceColumn: couronne
+
+		annotation SummarizationSetBy = Automatic
+
+	column codes_postaux
+		dataType: string
+		lineageTag: ee055b76-9b8c-4c02-8943-ac6681facced
+		summarizeBy: none
+		sourceColumn: codes_postaux
+
+		annotation SummarizationSetBy = Automatic
+
+	column niveau_vie_median
+		dataType: double
+		lineageTag: b97eb258-a19d-4d21-bc66-7a5916c6c4ac
+		summarizeBy: none
+		sourceColumn: niveau_vie_median
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column population
+		dataType: int64
+		formatString: 0
+		lineageTag: 08b2d1f4-ec43-43ba-98f1-ddadf4badf09
+		summarizeBy: none
+		sourceColumn: population
+
+		annotation SummarizationSetBy = User
+
+	column nb_logements
+		dataType: int64
+		formatString: 0
+		lineageTag: 9932f35d-4fb7-427f-9cf3-b51c7f3c3704
+		summarizeBy: none
+		sourceColumn: nb_logements
+
+		annotation SummarizationSetBy = User
+
+	column a_des_ventes
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f96fc6ac-f80b-4186-ab2a-51a652f3e915
+		summarizeBy: none
+		sourceColumn: a_des_ventes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dim_commune' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "observatoire_dvf"),
+				    dwh_dim_commune = Source{[Schema="dwh",Item="dim_commune"]}[Data]
+				in
+				    dwh_dim_commune
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

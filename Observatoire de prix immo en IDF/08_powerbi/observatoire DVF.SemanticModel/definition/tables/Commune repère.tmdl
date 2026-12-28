@@ -1,0 +1,25 @@
+/// Liste des communes du filtre « Situer une commune » (page Risque des garanties). Table indépendante : elle ne filtre rien, elle sert seulement à repérer une commune sur la matrice. Communes avec des ventes, affichées « Nom (département) » pour distinguer les homonymes.
+table 'Commune repère'
+	lineageTag: 5beae38d-48cf-439f-b4ad-a8bc2da74b2a
+
+	column Commune
+		dataType: string
+		lineageTag: e9d02450-7771-4b80-9d17-23676fa0608c
+		summarizeBy: none
+		sourceColumn: [Commune]
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_insee
+		dataType: string
+		isHidden
+		lineageTag: ba20273e-5e84-45df-b120-8ed0307eb269
+		summarizeBy: none
+		sourceColumn: [code_insee]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Commune repère' = calculated
+		mode: import
+		source = SELECTCOLUMNS(FILTER('dwh dim_commune', 'dwh dim_commune'[a_des_ventes]), "Commune", 'dwh dim_commune'[nom] & " (" & 'dwh dim_commune'[code_departement] & ")", "code_insee", 'dwh dim_commune'[code_insee])
+

@@ -1,0 +1,127 @@
+table 'dwh agg_commune_semestre'
+	lineageTag: 979dd3d2-c4a1-4341-abf2-6a6bd4013194
+
+	column code_insee
+		dataType: string
+		lineageTag: 023ca09a-27a5-4d63-b947-69af9175a2a8
+		summarizeBy: none
+		sourceColumn: code_insee
+
+		annotation SummarizationSetBy = Automatic
+
+	column semestre
+		dataType: string
+		lineageTag: b395d433-1552-4b51-a251-cf81aa66a3b5
+		summarizeBy: none
+		sourceColumn: semestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_type_bien
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d30644d-316b-4aa7-8c8d-4ccefc54357d
+		summarizeBy: none
+		sourceColumn: id_type_bien
+
+		annotation SummarizationSetBy = Automatic
+
+	column nb_ventes
+		dataType: int64
+		formatString: 0
+		lineageTag: a02052ef-5938-434b-b3be-0ca192bd0323
+		summarizeBy: none
+		sourceColumn: nb_ventes
+
+		annotation SummarizationSetBy = User
+
+	column prix_m2_median
+		dataType: double
+		lineageTag: 3fde8cd5-5696-4171-b1aa-0c020e7df588
+		summarizeBy: none
+		sourceColumn: prix_m2_median
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prix_m2_q1
+		dataType: double
+		lineageTag: c7573e76-8bb3-4378-93da-1a8804e570fc
+		summarizeBy: none
+		sourceColumn: prix_m2_q1
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prix_m2_q3
+		dataType: double
+		lineageTag: 10213609-9506-446e-b852-683e6574036a
+		summarizeBy: none
+		sourceColumn: prix_m2_q3
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nb_ventes_4s
+		dataType: int64
+		formatString: 0
+		lineageTag: e30a8816-8f0f-4915-9b4c-08572e6c67ba
+		summarizeBy: none
+		sourceColumn: nb_ventes_4s
+
+		annotation SummarizationSetBy = User
+
+	column prix_m2_median_4s
+		dataType: double
+		lineageTag: 2c433cd4-9e31-46bc-976a-a61c5a3009ff
+		summarizeBy: none
+		sourceColumn: prix_m2_median_4s
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prix_m2_affiche
+		dataType: double
+		lineageTag: b225f54c-b0d5-4e5a-b632-20c770bcc1e3
+		summarizeBy: none
+		sourceColumn: prix_m2_affiche
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column base_prix
+		dataType: string
+		lineageTag: 8a0b836a-8e72-4d71-929d-12f6d1b9ba18
+		summarizeBy: none
+		sourceColumn: base_prix
+
+		annotation SummarizationSetBy = Automatic
+
+	column evol_prix_n1
+		dataType: double
+		lineageTag: 74be50c2-e6f2-43f2-bcf0-8fb711f6b4a0
+		summarizeBy: none
+		sourceColumn: evol_prix_n1
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'dwh agg_commune_semestre' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "observatoire_dvf"),
+				    dwh_agg_commune_semestre = Source{[Schema="dwh",Item="agg_commune_semestre"]}[Data]
+				in
+				    dwh_agg_commune_semestre
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

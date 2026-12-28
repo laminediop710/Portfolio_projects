@@ -1,0 +1,32 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["dwh agg_commune_risque","dwh agg_commune_semestre","dwh dim_commune","dwh dim_semestre","dwh dim_temps","dwh dim_type_bien","dwh fait_ventes","dwh qualite_millesime","dwh qualite_rejets"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'dwh agg_commune_risque'
+ref table 'dwh agg_commune_semestre'
+ref table 'dwh dim_commune'
+ref table 'dwh dim_semestre'
+ref table 'dwh dim_temps'
+ref table 'dwh dim_type_bien'
+ref table 'dwh fait_ventes'
+ref table 'dwh qualite_millesime'
+ref table 'dwh qualite_rejets'
+ref table Mesures
+ref table 'Scénarios choc'
+ref table Budget
+ref table 'Commune repère'
+ref table 'Code postal'
+
+ref cultureInfo fr-FR
+

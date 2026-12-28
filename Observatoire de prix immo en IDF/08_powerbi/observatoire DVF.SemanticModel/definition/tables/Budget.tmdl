@@ -1,0 +1,17 @@
+/// Valeurs du segment « Budget » de la page Accessibilité : de 100 000 € à 1 000 000 €, par pas de 10 000 € (EF-31)
+table Budget
+	lineageTag: 15bc1d31-c310-4ca1-9c5a-ba7ae60f75f7
+
+	column Budget
+		dataType: int64
+		formatString: #,0 "€"
+		lineageTag: 3083c502-72c6-42f7-8b49-ad78f6499755
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = User
+
+	partition Budget = calculated
+		mode: import
+		source = GENERATESERIES(100000, 1000000, 10000)
+

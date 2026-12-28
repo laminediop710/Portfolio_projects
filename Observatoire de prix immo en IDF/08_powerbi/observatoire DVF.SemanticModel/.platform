@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "observatoire DVF"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "16a66ce0-d3e6-442c-8bba-7d62a64a8ffb"
+  }
+}

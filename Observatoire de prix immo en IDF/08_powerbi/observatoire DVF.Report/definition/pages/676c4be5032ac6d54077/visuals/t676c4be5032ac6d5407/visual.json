@@ -1,0 +1,83 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "t676c4be5032ac6d5407",
+  "position": {
+    "x": 290,
+    "y": 18,
+    "z": 8000,
+    "height": 96,
+    "width": 1600,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Observatoire ",
+                    "textStyle": {
+                      "fontSize": "24pt",
+                      "color": "#3B3B3B",
+                      "fontFamily": "Georgia"
+                    }
+                  },
+                  {
+                    "value": "des prix immobiliers",
+                    "textStyle": {
+                      "fontSize": "24pt",
+                      "color": "#E8957A",
+                      "fontFamily": "Georgia"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Île-de-France · Vue d'ensemble régionale",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#6B6B6B"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Répond à : Q1 Où les prix ont-ils le plus baissé depuis le pic de 2022 ? · Q2 Le marché redémarre-t-il, et où ? · Q5 Appartements ou maisons ?",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#B5603F"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

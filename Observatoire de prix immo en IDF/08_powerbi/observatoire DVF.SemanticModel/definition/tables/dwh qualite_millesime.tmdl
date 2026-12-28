@@ -1,0 +1,103 @@
+table 'dwh qualite_millesime'
+	lineageTag: 21632f69-d070-4f1d-ab6f-75042c21a8eb
+
+	column millesime
+		dataType: string
+		lineageTag: fdffad45-ebbd-4f26-b508-b821dd964577
+		summarizeBy: none
+		sourceColumn: millesime
+
+		annotation SummarizationSetBy = Automatic
+
+	column fichier
+		dataType: string
+		lineageTag: 99bd774b-7045-468a-bd11-60d7ffb5185f
+		summarizeBy: none
+		sourceColumn: fichier
+
+		annotation SummarizationSetBy = Automatic
+
+	column lignes_france
+		dataType: int64
+		formatString: 0
+		lineageTag: befccf86-12f5-40fd-99d9-ff2cb158d513
+		summarizeBy: none
+		sourceColumn: lignes_france
+
+		annotation SummarizationSetBy = User
+
+	column lignes_idf
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f0c62a5-b931-4d76-8177-744e2a617247
+		summarizeBy: none
+		sourceColumn: lignes_idf
+
+		annotation SummarizationSetBy = User
+
+	column mutations
+		dataType: int64
+		formatString: 0
+		lineageTag: 9dab5d2e-d300-4abc-99e9-50ad0c7efe6f
+		summarizeBy: none
+		sourceColumn: mutations
+
+		annotation SummarizationSetBy = User
+
+	column ventes_retenues
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b32f99b-3975-460a-9576-c997c8b3eace
+		summarizeBy: none
+		sourceColumn: ventes_retenues
+
+		annotation SummarizationSetBy = User
+
+	column mutations_rejetees
+		dataType: int64
+		formatString: 0
+		lineageTag: ca1b218f-6367-4e40-a4ff-f0289a9a02c1
+		summarizeBy: none
+		sourceColumn: mutations_rejetees
+
+		annotation SummarizationSetBy = User
+
+	column lignes_rejetees
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f028435-99ad-4a27-8046-eb2818f7ca91
+		summarizeBy: none
+		sourceColumn: lignes_rejetees
+
+		annotation SummarizationSetBy = User
+
+	column publication_dvf
+		dataType: string
+		lineageTag: e4818ee4-5ccb-4c81-9b00-6268e6d434ee
+		summarizeBy: none
+		sourceColumn: publication_dvf
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_chargement
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ea85d07e-1f7c-4421-990c-85409bff325a
+		summarizeBy: none
+		sourceColumn: date_chargement
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh qualite_millesime' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "observatoire_dvf"),
+				    dwh_qualite_millesime = Source{[Schema="dwh",Item="qualite_millesime"]}[Data]
+				in
+				    dwh_qualite_millesime
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

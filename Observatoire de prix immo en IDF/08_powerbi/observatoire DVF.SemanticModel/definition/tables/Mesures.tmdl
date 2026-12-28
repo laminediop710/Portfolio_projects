@@ -1,0 +1,535 @@
+table Mesures
+	lineageTag: f0f0906b-41d7-4602-8e28-d83357da5a71
+
+	/// Nombre minimal de ventes pour afficher un prix (RG-10). Paramètre du catalogue des indicateurs.
+	measure 'Seuil ventes' = 10
+		formatString: 0
+		displayFolder: 1. Prix et ventes
+		lineageTag: d447c699-52c6-400a-b9b9-8b0208bcaa1b
+
+	/// K02 : nombre de ventes retenues dans le périmètre filtré.
+	measure 'Nb ventes' =
+			// Une ligne de la table de faits = une vente retenue
+			COUNTROWS('dwh fait_ventes')
+		formatString: #,0
+		displayFolder: 1. Prix et ventes
+		lineageTag: 20988329-dd9f-49d0-b1ef-4b010ac3d73f
+
+	/// K01 : prix médian au m². Pour une commune et un semestre, prix calculé en SQL avec le repli sur quatre semestres (RG-10) ; sinon, médiane des ventes du périmètre, masquée sous 10 ventes.
+	measure 'Prix médian m²' =
+			// Vrai si le filtre désigne une seule ligne de prix précalculé : une commune, un semestre, un type de bien
+			VAR UneLigne = HASONEVALUE('dwh dim_commune'[code_insee]) && COUNTROWS('dwh agg_commune_semestre') = 1
+			RETURN
+			    IF(
+			        UneLigne,
+			        // Prix retenu par le SQL : semestre, 4 semestres, ou vide si les ventes sont insuffisantes
+			        MAX('dwh agg_commune_semestre'[prix_m2_affiche]),
+			        // Département, Île-de-France ou plusieurs semestres : médiane calculée ici, si au moins 10 ventes
+			        IF([Nb ventes] >= [Seuil ventes], MEDIAN('dwh fait_ventes'[prix_m2]))
+			    )
+		formatString: #,0 "€/m²"
+		displayFolder: 1. Prix et ventes
+		lineageTag: 6d3e6fc2-eccb-4f85-834b-7832f85da514
+
+	/// EF-03 : sur quelle base le prix affiché est calculé (semestre, 4 semestres ou insuffisant). Sert au pictogramme et à la mention « Données insuffisantes ».
+	measure 'Base du prix' =
+			VAR UneLigne = HASONEVALUE('dwh dim_commune'[code_insee]) && COUNTROWS('dwh agg_commune_semestre') = 1
+			RETURN
+			    IF(
+			        UneLigne,
+			        // Base choisie par le SQL pour cette commune et ce semestre
+			        MAX('dwh agg_commune_semestre'[base_prix]),
+			        // Ailleurs, pas de repli : le prix est sur la période choisie, ou il manque
+			        IF([Nb ventes] >= [Seuil ventes], "période choisie", "insuffisant")
+			    )
+		displayFolder: 1. Prix et ventes
+		lineageTag: aedb90e4-e98a-4450-8a23-b0ef1dc9397a
+
+	/// EF-04 : nombre de ventes sur lequel repose le prix affiché, pour l'infobulle.
+	measure 'Nb ventes du prix' =
+			VAR UneLigne = HASONEVALUE('dwh dim_commune'[code_insee]) && COUNTROWS('dwh agg_commune_semestre') = 1
+			RETURN
+			    IF(
+			        UneLigne,
+			        // Avec le repli, le prix repose sur les ventes des quatre semestres
+			        IF(MAX('dwh agg_commune_semestre'[base_prix]) = "4 semestres", MAX('dwh agg_commune_semestre'[nb_ventes_4s]), MAX('dwh agg_commune_semestre'[nb_ventes])),
+			        [Nb ventes]
+			    )
+		formatString: #,0
+		displayFolder: 1. Prix et ventes
+		lineageTag: 024cf200-3550-4831-89c6-b5292c232be7
+
+	/// K06 : prix médian d'une vente, masqué sous 10 ventes (RG-10).
+	measure 'Prix médian vente' = IF([Nb ventes] >= [Seuil ventes], MEDIAN('dwh fait_ventes'[valeur_fonciere]))
+		formatString: #,0 "€"
+		displayFolder: 1. Prix et ventes
+		lineageTag: 3686e568-b65f-410e-ab87-ae3bb7458156
+
+	/// K11 : surface bâtie médiane, masquée sous 10 ventes.
+	measure 'Surface médiane' = IF([Nb ventes] >= [Seuil ventes], MEDIAN('dwh fait_ventes'[surface_reelle_bati]))
+		formatString: #,0 "m²"
+		displayFolder: 1. Prix et ventes
+		lineageTag: 0d52cb3b-9375-4393-8861-205b5fc6b3bc
+
+	/// K10 : part des maisons dans les ventes retenues, quel que soit le type de bien filtré.
+	measure 'Part maisons %' =
+			DIVIDE(
+			    // Ventes de maisons
+			    CALCULATE([Nb ventes], 'dwh dim_type_bien'[libelle] = "Maison"),
+			    // Toutes les ventes, appartements et maisons
+			    CALCULATE([Nb ventes], REMOVEFILTERS('dwh dim_type_bien'))
+			)
+		formatString: 0.0 %
+		displayFolder: 1. Prix et ventes
+		lineageTag: 29de4f15-6456-49e6-81c5-90d9fe1165a7
+
+	/// K03 : évolution du prix médian au m² par rapport à la même période un an plus tôt (RG-14). Pour une commune et un semestre, valeur calculée en SQL.
+	measure 'Évol prix N-1 %' =
+			VAR UneLigne = HASONEVALUE('dwh dim_commune'[code_insee]) && COUNTROWS('dwh agg_commune_semestre') = 1
+			// Période étudiée : le ou les semestres choisis ; sur « Tout », le dernier semestre disponible
+			VAR Tout = NOT (ISFILTERED('dwh dim_semestre') || ISFILTERED('dwh dim_temps'))
+			// IF ne peut pas renvoyer une table : on garde l'une ou l'autre liste de dates avec FILTER, puis on les réunit
+			VAR DatesChoisies = FILTER(VALUES('dwh dim_temps'[date]), NOT Tout)
+			VAR DatesDernier = FILTER(CALCULATETABLE(VALUES('dwh dim_temps'[date]), REMOVEFILTERS('dwh dim_semestre'), REMOVEFILTERS('dwh dim_temps'), 'dwh dim_semestre'[est_dernier] = TRUE()), Tout)
+			VAR Periode = UNION(DatesChoisies, DatesDernier)
+			// Les mêmes jours, un an plus tôt
+			VAR DatesN1 = SELECTCOLUMNS(Periode, "date", EDATE('dwh dim_temps'[date], -12))
+			// La période d'un an avant doit être entièrement dans le calendrier : sinon, pas de comparaison
+			VAR Complete = COUNTROWS(INTERSECT(DatesN1, ALL('dwh dim_temps'[date]))) = COUNTROWS(DatesN1)
+			VAR PrixN = CALCULATE(IF([Nb ventes] >= [Seuil ventes], MEDIAN('dwh fait_ventes'[prix_m2])),
+			                      REMOVEFILTERS('dwh dim_semestre'), REMOVEFILTERS('dwh dim_temps'), TREATAS(Periode, 'dwh dim_temps'[date]))
+			VAR PrixN1 =
+			    CALCULATE(
+			        IF([Nb ventes] >= [Seuil ventes], MEDIAN('dwh fait_ventes'[prix_m2])),
+			        // On enlève le filtre de période, puis on applique les dates d'un an avant
+			        REMOVEFILTERS('dwh dim_semestre'), REMOVEFILTERS('dwh dim_temps'),
+			        TREATAS(DatesN1, 'dwh dim_temps'[date])
+			    )
+			RETURN
+			    IF(
+			        UneLigne,
+			        MAX('dwh agg_commune_semestre'[evol_prix_n1]),
+			        // Les deux prix doivent exister : une évolution n'est jamais calculée sur un prix manquant
+			        IF(Complete && NOT ISBLANK(PrixN) && NOT ISBLANK(PrixN1), PrixN / PrixN1 - 1)
+			    )
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: 2. Évolutions
+		lineageTag: 0282de13-52cc-4d11-8683-c642e5a244d9
+
+	/// K04 : évolution du nombre de ventes par rapport à la même période un an plus tôt (RG-14).
+	measure 'Évol ventes N-1 %' =
+			// Période étudiée : le ou les semestres choisis ; sur « Tout », le dernier semestre disponible
+			VAR Tout = NOT (ISFILTERED('dwh dim_semestre') || ISFILTERED('dwh dim_temps'))
+			// IF ne peut pas renvoyer une table : on garde l'une ou l'autre liste de dates avec FILTER, puis on les réunit
+			VAR DatesChoisies = FILTER(VALUES('dwh dim_temps'[date]), NOT Tout)
+			VAR DatesDernier = FILTER(CALCULATETABLE(VALUES('dwh dim_temps'[date]), REMOVEFILTERS('dwh dim_semestre'), REMOVEFILTERS('dwh dim_temps'), 'dwh dim_semestre'[est_dernier] = TRUE()), Tout)
+			VAR Periode = UNION(DatesChoisies, DatesDernier)
+			// Les mêmes jours, un an plus tôt
+			VAR DatesN1 = SELECTCOLUMNS(Periode, "date", EDATE('dwh dim_temps'[date], -12))
+			VAR Complete = COUNTROWS(INTERSECT(DatesN1, ALL('dwh dim_temps'[date]))) = COUNTROWS(DatesN1)
+			VAR VentesN = CALCULATE([Nb ventes], REMOVEFILTERS('dwh dim_semestre'), REMOVEFILTERS('dwh dim_temps'), TREATAS(Periode, 'dwh dim_temps'[date]))
+			VAR VentesN1 =
+			    CALCULATE([Nb ventes], REMOVEFILTERS('dwh dim_semestre'), REMOVEFILTERS('dwh dim_temps'), TREATAS(DatesN1, 'dwh dim_temps'[date]))
+			RETURN
+			    IF(Complete && VentesN1 > 0, VentesN / VentesN1 - 1)
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: 2. Évolutions
+		lineageTag: d892f62c-179d-4710-81c1-8eb4dfcf51f4
+
+	/// K05 : évolution du prix médian au m² entre le pic du 2e semestre 2022 (RG-19) et le dernier semestre. Ne dépend pas du filtre Semestre.
+	measure 'Évol prix depuis pic %' =
+			VAR UneCommune = HASONEVALUE('dwh dim_commune'[code_insee])
+			// Lignes de la commune (un type de bien par ligne) qui ont une évolution selon RG-19 bis
+			VAR Lignes = FILTER('dwh agg_commune_risque', NOT ISBLANK('dwh agg_commune_risque'[evol_depuis_pic]))
+			// Si les deux types sont affichés : moyenne des évolutions pondérée par les ventes de l'année, pour ne pas mélanger maisons et appartements dans une même médiane
+			VAR EvolCommune = DIVIDE(SUMX(Lignes, 'dwh agg_commune_risque'[evol_depuis_pic] * 'dwh agg_commune_risque'[nb_ventes_an]), SUMX(Lignes, 'dwh agg_commune_risque'[nb_ventes_an]))
+			VAR PrixPic =
+			    CALCULATE(IF([Nb ventes] >= [Seuil ventes], MEDIAN('dwh fait_ventes'[prix_m2])),
+			              REMOVEFILTERS('dwh dim_semestre'), REMOVEFILTERS('dwh dim_temps'), 'dwh dim_semestre'[est_pic] = TRUE())
+			VAR PrixDernier =
+			    CALCULATE(IF([Nb ventes] >= [Seuil ventes], MEDIAN('dwh fait_ventes'[prix_m2])),
+			              REMOVEFILTERS('dwh dim_semestre'), REMOVEFILTERS('dwh dim_temps'), 'dwh dim_semestre'[est_dernier] = TRUE())
+			RETURN
+			    IF(
+			        UneCommune,
+			        // Pour une commune : valeurs du SQL, avec 10 ventes au moins dans chacun des deux semestres (RG-19 bis)
+			        EvolCommune,
+			        IF(NOT ISBLANK(PrixPic) && NOT ISBLANK(PrixDernier), PrixDernier / PrixPic - 1)
+			    )
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: 2. Évolutions
+		lineageTag: 299fcdb5-fe26-4122-b5c7-30ed68a9001d
+
+	/// K07 : niveau de vie médian de la commune, Filosofi 2023, en euros par an et par unité de consommation. Vide si la valeur est secrète.
+	measure 'Niveau de vie médian' =
+			// Affiché seulement pour une commune : il n'existe pas de médiane des médianes
+			IF(HASONEVALUE('dwh dim_commune'[code_insee]), MAX('dwh dim_commune'[niveau_vie_median]))
+		formatString: #,0 "€"
+		displayFolder: 3. Accessibilité
+		lineageTag: fa43e07f-599b-4d0f-ba35-4aabcdddf7d4
+
+	/// K08 : nombre d'années de revenu d'un couple sans enfant pour acheter 60 m² (RG-13).
+	measure 'Indice accessibilité' =
+			VAR Surface = 60          // surface de référence en m² (RG-13)
+			VAR UniteCouple = 1.5     // unités de consommation d'un couple sans enfant (échelle INSEE)
+			VAR Prix = [Prix médian m²]
+			VAR Revenu = [Niveau de vie médian]
+			RETURN
+			    IF(NOT ISBLANK(Prix) && NOT ISBLANK(Revenu), Prix * Surface / (Revenu * UniteCouple))
+		formatString: 0.0 "ans"
+		displayFolder: 3. Accessibilité
+		lineageTag: d023bf31-7518-4098-ac4e-db01abec1881
+
+	/// K09 : Oui si la commune est moins chère que son département et que son prix monte plus vite que lui sur un an (RG-12).
+	measure 'En rattrapage' =
+			VAR PrixCommune = [Prix médian m²]
+			VAR EvolCommune = [Évol prix N-1 %]
+			// Mêmes mesures pour tout le département de la commune
+			VAR PrixDep = CALCULATE([Prix médian m²], REMOVEFILTERS('dwh dim_commune'), VALUES('dwh dim_commune'[code_departement]))
+			VAR EvolDep = CALCULATE([Évol prix N-1 %], REMOVEFILTERS('dwh dim_commune'), VALUES('dwh dim_commune'[code_departement]))
+			RETURN
+			    IF(
+			        // Une seule commune, et les quatre valeurs connues (RG-10)
+			        HASONEVALUE('dwh dim_commune'[code_insee])
+			            && NOT ISBLANK(PrixCommune) && NOT ISBLANK(EvolCommune)
+			            && NOT ISBLANK(PrixDep) && NOT ISBLANK(EvolDep),
+			        IF(PrixCommune < PrixDep && EvolCommune > EvolDep, "Oui", "Non")
+			    )
+		displayFolder: 3. Accessibilité
+		lineageTag: afcfc625-1c6f-4c16-88be-1bd89a4e3905
+
+	/// K14 : ventes des deux derniers semestres pour 100 logements, tous types de biens confondus (RG-20).
+	measure 'Taux rotation %' =
+			VAR Dernier = CALCULATE(MAX('dwh dim_semestre'[ordre]), ALL('dwh dim_semestre'))
+			// Ventes de l'année écoulée, appartements et maisons, quel que soit le filtre de période
+			VAR VentesAn =
+			    CALCULATE([Nb ventes], REMOVEFILTERS('dwh dim_semestre'), REMOVEFILTERS('dwh dim_temps'), REMOVEFILTERS('dwh dim_type_bien'),
+			              'dwh dim_semestre'[ordre] >= Dernier - 1)
+			RETURN
+			    IF(
+			        HASONEVALUE('dwh dim_commune'[code_insee]),
+			        // Pour une commune : valeur du SQL, exprimée en ventes pour 100 logements
+			        MAX('dwh agg_commune_risque'[taux_rotation]) / 100,
+			        // Département ou Île-de-France : ventes rapportées aux logements des communes filtrées
+			        DIVIDE(VentesAn, SUM('dwh dim_commune'[nb_logements]))
+			    )
+		formatString: 0.00 %
+		displayFolder: 4. Risque des garanties
+		lineageTag: ced45b1e-c61b-40f5-a15b-9f4998c58c9f
+
+	/// K15 : écart-type des évolutions semestrielles du prix médian (RG-21). Vide si un semestre a moins de 10 ventes.
+	measure 'Volatilité prix' = IF(HASONEVALUE('dwh dim_commune'[code_insee]) && COUNTROWS('dwh agg_commune_risque') = 1, MAX('dwh agg_commune_risque'[volatilite]))
+		formatString: 0.0 %
+		displayFolder: 4. Risque des garanties
+		lineageTag: 1a88ced3-5a58-4d23-83aa-95e7bba0fefe
+
+	/// K16 : (3e quartile - 1er quartile) ÷ médiane des prix au m² de la période choisie (RG-21), masquée sous 10 ventes.
+	measure 'Dispersion prix %' =
+			IF(
+			    [Nb ventes] >= [Seuil ventes],
+			    DIVIDE(
+			        PERCENTILE.INC('dwh fait_ventes'[prix_m2], 0.75) - PERCENTILE.INC('dwh fait_ventes'[prix_m2], 0.25),
+			        MEDIAN('dwh fait_ventes'[prix_m2])
+			    )
+			)
+		formatString: 0.0 %
+		displayFolder: 4. Risque des garanties
+		lineageTag: 1f8af9a6-25cd-469f-959a-8b9c72ea8a03
+
+	/// K18 : Oui si la commune est dans le quart le moins liquide et le quart le plus volatil de son département (RG-23). Vide si elle n'est pas classable.
+	measure 'Garantie fragile' =
+			// SELECTEDVALUE renvoie la valeur s'il n'y en a qu'une, sinon vide
+			VAR Fragile = SELECTEDVALUE('dwh agg_commune_risque'[garantie_fragile])
+			RETURN
+			    IF(HASONEVALUE('dwh dim_commune'[code_insee]) && NOT ISBLANK(Fragile), IF(Fragile, "Oui", "Non"))
+		displayFolder: 4. Risque des garanties
+		lineageTag: 81ecc410-fdac-46b7-8ac3-7e261dbb08ff
+
+	/// Nombre de communes classées « garantie fragile » dans le périmètre filtré (EF-54).
+	measure 'Nb garanties fragiles' = CALCULATE(COUNTROWS('dwh agg_commune_risque'), 'dwh agg_commune_risque'[garantie_fragile] = TRUE())
+		formatString: #,0
+		displayFolder: 4. Risque des garanties
+		lineageTag: 0220d49a-f116-47fa-aab6-b5379921b7df
+
+	/// Scénario de baisse choisi dans le segment (RG-22). 0 si aucun choix.
+	measure 'Choc sélectionné' = SELECTEDVALUE('Scénarios choc'[Choc], 0)
+		formatString: 0 %
+		displayFolder: 4. Risque des garanties
+		lineageTag: 45e3a80e-5055-4eaa-88c6-f8400da1f015
+
+	/// K17 : prix médian au m² après la baisse choisie (RG-22).
+	measure 'Prix après choc m²' =
+			VAR Prix = [Prix médian m²]
+			RETURN IF(NOT ISBLANK(Prix), Prix * (1 - [Choc sélectionné]))
+		formatString: #,0 "€/m²"
+		displayFolder: 4. Risque des garanties
+		lineageTag: 3962a687-dc7a-430f-a8da-126fd5b0a0a0
+
+	/// K17 : prix médian d'une vente après la baisse choisie (RG-22).
+	measure 'Prix vente après choc' =
+			VAR Prix = [Prix médian vente]
+			RETURN IF(NOT ISBLANK(Prix), Prix * (1 - [Choc sélectionné]))
+		formatString: #,0 "€"
+		displayFolder: 4. Risque des garanties
+		lineageTag: 15d3aecd-bd61-47fd-9399-278aab45360c
+
+	/// K12 : part des mutations écartées par les règles de gestion. Valable par millésime et par règle.
+	measure 'Taux rejet %' =
+			DIVIDE(
+			    SUM('dwh qualite_rejets'[mutations_rejetees]),
+			    // Mutations des mêmes millésimes : les deux tables ne sont pas reliées, TREATAS fait le lien
+			    CALCULATE(SUM('dwh qualite_millesime'[mutations]), TREATAS(VALUES('dwh qualite_rejets'[millesime]), 'dwh qualite_millesime'[millesime]))
+			)
+		formatString: 0.0 %
+		displayFolder: 5. Qualité des données
+		lineageTag: fbf78074-8140-4512-bb79-48ee9915f304
+
+	/// K13 : communes avec des ventes retenues mais sans niveau de vie Filosofi (EF-44).
+	measure 'Nb communes sans revenu' = CALCULATE(COUNTROWS('dwh dim_commune'), 'dwh dim_commune'[a_des_ventes] = TRUE(), ISBLANK('dwh dim_commune'[niveau_vie_median]))
+		formatString: #,0
+		displayFolder: 5. Qualité des données
+		lineageTag: 4ca2db6a-b400-42bf-b4f9-62db06466b32
+
+	/// EF-05 : mois de publication des fichiers DVF utilisés.
+	measure 'Publication DVF' = MAX('dwh qualite_millesime'[publication_dvf])
+		displayFolder: 5. Qualité des données
+		lineageTag: 3ab5ee98-3e6e-4f48-b917-79c59cf69170
+
+	/// EF-43 : date du dernier chargement réussi des fichiers DVF.
+	measure 'Dernier chargement' = MAX('dwh qualite_millesime'[date_chargement])
+		formatString: dd/mm/yyyy
+		displayFolder: 5. Qualité des données
+		lineageTag: f2d74702-f409-44d6-8e25-971b3caba586
+
+	/// EF-14 : vaut 1 pour les 10 communes où le prix a le plus baissé depuis le pic, parmi celles qui ont une évolution. Sert de filtre au tableau du top 10.
+	measure 'Top 10 baisses' =
+			// Évolution de la commune affichée sur la ligne
+			VAR Evol = [Évol prix depuis pic %]
+			// Communes visibles qui ont une évolution (les autres sont en gris sur la carte)
+			VAR Communes = FILTER(ALLSELECTED('dwh dim_commune'[nom]), NOT ISBLANK([Évol prix depuis pic %]))
+			// Rang : 1 pour la plus forte baisse
+			VAR Rang = RANKX(Communes, [Évol prix depuis pic %], Evol, ASC, DENSE)
+			RETURN
+			    IF(HASONEVALUE('dwh dim_commune'[nom]) && NOT ISBLANK(Evol) && Rang <= 10, 1)
+		formatString: 0
+		displayFolder: 2. Évolutions
+		lineageTag: 49795139-4d65-49bc-ad6c-753b44cc420f
+
+	/// Prix médian au m² de tout le département de la commune, pour la comparer à son département (EF-21).
+	measure 'Prix médian m² département' =
+			// On retire le filtre sur la commune et on garde son département
+			CALCULATE([Prix médian m²], REMOVEFILTERS('dwh dim_commune'), VALUES('dwh dim_commune'[code_departement]))
+		formatString: #,0 "€/m²"
+		displayFolder: 1. Prix et ventes
+		lineageTag: 95621062-530a-4eae-bdc2-d12c30ca5bce
+
+	/// Budget choisi dans le segment de la page Accessibilité ; 1 000 000 € si aucun choix (EF-31).
+	measure 'Budget sélectionné' = SELECTEDVALUE(Budget[Budget], 1000000)
+		formatString: #,0 "€"
+		displayFolder: 3. Accessibilité
+		lineageTag: 72bbcb86-b63f-4275-8a96-fa81bd1c3d9c
+
+	/// Vaut 1 si le prix médian d'une vente de la commune est dans le budget choisi (EF-31). Sert de filtre aux visuels.
+	measure 'Dans le budget' =
+			// Prix médian d'une vente, pour le nombre de pièces choisi
+			VAR Prix = [Prix médian vente]
+			RETURN IF(NOT ISBLANK(Prix) && Prix <= [Budget sélectionné], 1)
+		formatString: 0
+		displayFolder: 3. Accessibilité
+		lineageTag: 396aa39d-08da-4835-a004-9192f5930e20
+
+	/// Couleur des bulles du nuage de points : terracotta pour une commune en rattrapage (RG-12), beige sinon (EF-32).
+	measure 'Couleur rattrapage' = IF([En rattrapage] = "Oui", "#D9734E", "#CFC6BA")
+		displayFolder: 3. Accessibilité
+		lineageTag: b33aec6a-a42a-4ba5-b475-0f3e4962c57a
+
+	/// Couleur des bulles de la matrice de risque : terracotta pour une garantie fragile (RG-23), gris bleu sinon (EF-52).
+	measure 'Couleur garantie' =
+			// La commune choisie dans le filtre « Situer une commune » ressort en bleu nuit
+			VAR Reperee = NOT ISBLANK([Commune repérée]) && SELECTEDVALUE('dwh dim_commune'[code_insee]) = [Commune repérée]
+			RETURN SWITCH(TRUE(), Reperee, "#1F3A4D", [Garantie fragile] = "Oui", "#D9734E", "#B7C4CF")
+		displayFolder: 4. Risque des garanties
+		lineageTag: bea46918-22f1-4179-a81e-3be090f0e428
+
+	/// Volatilité médiane des communes filtrées : la volatilité n'existe que commune par commune (EF-50).
+	measure 'Volatilité médiane' =
+			// Communes qui ont une volatilité (assez de ventes à chaque semestre)
+			VAR Communes = FILTER(VALUES('dwh dim_commune'[code_insee]), NOT ISBLANK([Volatilité prix]))
+			RETURN MEDIANX(Communes, [Volatilité prix])
+		formatString: 0.0 %
+		displayFolder: 4. Risque des garanties
+		lineageTag: a012123c-3c09-4fff-b381-82fb8fed6aaf
+
+	/// Nom de la commune survolée, affiché en tête de l'infobulle.
+	measure 'Commune survolée' = SELECTEDVALUE('dwh dim_commune'[nom], "Plusieurs communes")
+		displayFolder: 1. Prix et ventes
+		lineageTag: 4dc87a62-fb16-44ba-9337-d17322332129
+
+	/// Valeur de « Prix médian m² » mise en forme pour les cartes ; « Données insuffisantes » quand elle n'est pas calculée (moins de 10 ventes, RG-10).
+	measure 'Prix médian m² affiché' =
+			VAR Valeur = [Prix médian m²]
+			// Valeur vide : pas assez de ventes ou pas de revenu publié
+			RETURN IF(ISBLANK(Valeur), "Données insuffisantes", FORMAT(Valeur, "#,0 ""€/m²"""))
+		displayFolder: 6. Affichage des cartes
+		lineageTag: 93e6771d-51d7-44b4-bf7b-511bca18d3d1
+
+	/// Valeur de « Évol prix N-1 % » mise en forme pour les cartes ; « Données insuffisantes » quand elle n'est pas calculée (moins de 10 ventes, RG-10).
+	measure 'Évol prix N-1 % affiché' =
+			VAR Valeur = [Évol prix N-1 %]
+			// Valeur vide : pas assez de ventes ou pas de revenu publié
+			RETURN IF(ISBLANK(Valeur), "Données insuffisantes", FORMAT(Valeur, "+0.0 %;-0.0 %;0.0 %"))
+		displayFolder: 6. Affichage des cartes
+		lineageTag: 0dd111d7-a90a-413f-a1bf-7aa93c00765c
+
+	/// Valeur de « Évol ventes N-1 % » mise en forme pour les cartes ; « Données insuffisantes » quand elle n'est pas calculée (moins de 10 ventes, RG-10).
+	measure 'Évol ventes N-1 % affiché' =
+			VAR Valeur = [Évol ventes N-1 %]
+			// Valeur vide : pas assez de ventes ou pas de revenu publié
+			RETURN IF(ISBLANK(Valeur), "Données insuffisantes", FORMAT(Valeur, "+0.0 %;-0.0 %;0.0 %"))
+		displayFolder: 6. Affichage des cartes
+		lineageTag: e4ae2f5a-4c07-46d9-9523-42f195c03b0a
+
+	/// Valeur de « Évol prix depuis pic % » mise en forme pour les cartes ; « Données insuffisantes » quand elle n'est pas calculée (moins de 10 ventes, RG-10).
+	measure 'Évol prix depuis pic % affiché' =
+			VAR Valeur = [Évol prix depuis pic %]
+			// Valeur vide : pas assez de ventes ou pas de revenu publié
+			RETURN IF(ISBLANK(Valeur), "Données insuffisantes", FORMAT(Valeur, "+0.0 %;-0.0 %;0.0 %"))
+		displayFolder: 6. Affichage des cartes
+		lineageTag: ef49e139-977e-42ab-8a7c-f43484976c9b
+
+	/// Valeur de « Part maisons % » mise en forme pour les cartes ; « Données insuffisantes » quand elle n'est pas calculée (moins de 10 ventes, RG-10).
+	measure 'Part maisons % affiché' =
+			VAR Valeur = [Part maisons %]
+			// Valeur vide : pas assez de ventes ou pas de revenu publié
+			RETURN IF(ISBLANK(Valeur), "Données insuffisantes", FORMAT(Valeur, "0.0 %"))
+		displayFolder: 6. Affichage des cartes
+		lineageTag: 3e89a184-e96d-4264-aea4-39204ee55dd2
+
+	/// Valeur de « Niveau de vie médian » mise en forme pour les cartes ; « Données insuffisantes » quand elle n'est pas calculée (moins de 10 ventes, RG-10).
+	measure 'Niveau de vie médian affiché' =
+			VAR Valeur = [Niveau de vie médian]
+			// Valeur vide : pas assez de ventes ou pas de revenu publié
+			RETURN IF(ISBLANK(Valeur), "Données insuffisantes", FORMAT(Valeur, "#,0 ""€"""))
+		displayFolder: 6. Affichage des cartes
+		lineageTag: 4f0a0049-16e1-4ea6-a777-acc3672bd49d
+
+	/// Valeur de « Indice accessibilité » mise en forme pour les cartes ; « Données insuffisantes » quand elle n'est pas calculée (moins de 10 ventes, RG-10).
+	measure 'Indice accessibilité affiché' =
+			VAR Valeur = [Indice accessibilité]
+			// Valeur vide : pas assez de ventes ou pas de revenu publié
+			RETURN IF(ISBLANK(Valeur), "Données insuffisantes", FORMAT(Valeur, "0.0 ""ans"""))
+		displayFolder: 6. Affichage des cartes
+		lineageTag: b4e6d7a2-53d4-4416-84c2-3fdf72c98ba2
+
+	/// Valeur de « Taux rotation % » mise en forme pour les cartes ; « Données insuffisantes » quand elle n'est pas calculée (moins de 10 ventes, RG-10).
+	measure 'Taux rotation % affiché' =
+			VAR Valeur = [Taux rotation %]
+			// Valeur vide : pas assez de ventes ou pas de revenu publié
+			RETURN IF(ISBLANK(Valeur), "Données insuffisantes", FORMAT(Valeur, "0.00 %"))
+		displayFolder: 6. Affichage des cartes
+		lineageTag: 74f07178-feb0-43f0-8d46-53ce1362b8f7
+
+	/// Valeur de « Volatilité médiane » mise en forme pour les cartes ; « Données insuffisantes » quand elle n'est pas calculée (moins de 10 ventes, RG-10).
+	measure 'Volatilité médiane affiché' =
+			VAR Valeur = [Volatilité médiane]
+			// Valeur vide : pas assez de ventes ou pas de revenu publié
+			RETURN IF(ISBLANK(Valeur), "Données insuffisantes", FORMAT(Valeur, "0.0 %"))
+		displayFolder: 6. Affichage des cartes
+		lineageTag: 02ca8fc2-435b-49b6-9bab-a2d283762f85
+
+	/// Valeur de « Dispersion prix % » mise en forme pour les cartes ; « Données insuffisantes » quand elle n'est pas calculée (moins de 10 ventes, RG-10).
+	measure 'Dispersion prix % affiché' =
+			VAR Valeur = [Dispersion prix %]
+			// Valeur vide : pas assez de ventes ou pas de revenu publié
+			RETURN IF(ISBLANK(Valeur), "Données insuffisantes", FORMAT(Valeur, "0.0 %"))
+		displayFolder: 6. Affichage des cartes
+		lineageTag: 7d511c25-c7a2-4253-b9d8-9dbc8c78948e
+
+	/// Valeur de « Taux rejet % » mise en forme pour les cartes ; « Données insuffisantes » quand elle n'est pas calculée (moins de 10 ventes, RG-10).
+	measure 'Taux rejet % affiché' =
+			VAR Valeur = [Taux rejet %]
+			// Valeur vide : pas assez de ventes ou pas de revenu publié
+			RETURN IF(ISBLANK(Valeur), "Données insuffisantes", FORMAT(Valeur, "0.0 %"))
+		displayFolder: 6. Affichage des cartes
+		lineageTag: b1b867f4-c768-4aca-aacd-fb62ccff7680
+
+	/// Code INSEE de la commune choisie dans le filtre « Situer une commune » (page Risque des garanties). Vide si aucun choix.
+	measure 'Commune repérée' = SELECTEDVALUE('Commune repère'[code_insee])
+		displayFolder: 4. Risque des garanties
+		lineageTag: 5c43cb4d-f9d2-446d-9820-6839a181b4aa
+
+	/// Limite verticale des zones de la matrice : 3e quartile de la volatilité des communes affichées (au-delà, prix instables).
+	measure 'Seuil volatilité zones' =
+			// Une ligne par commune affichée, avec sa volatilité ; on écarte les communes sans valeur
+			VAR Communes = FILTER(ADDCOLUMNS(ALLSELECTED('dwh dim_commune'[code_insee]), "@v", [Volatilité prix]), NOT ISBLANK([@v]))
+			RETURN PERCENTILEX.INC(Communes, [@v], 0.75)
+		formatString: 0.0 %
+		displayFolder: 4. Risque des garanties
+		lineageTag: db8b90ce-0d19-4b0b-bb8d-bdbe62886d90
+
+	/// Limite horizontale des zones de la matrice : 1er quartile du taux de rotation des communes affichées (en dessous, peu de ventes).
+	measure 'Seuil rotation zones' =
+			// Une ligne par commune affichée, avec son taux de rotation ; on écarte les communes sans valeur
+			VAR Communes = FILTER(ADDCOLUMNS(ALLSELECTED('dwh dim_commune'[code_insee]), "@r", [Taux rotation %]), NOT ISBLANK([@r]))
+			RETURN PERCENTILEX.INC(Communes, [@r], 0.25)
+		formatString: 0.00 %
+		displayFolder: 4. Risque des garanties
+		lineageTag: 9ca76b96-2a59-4a99-81b5-12b5b4e27265
+
+	/// Zone de la matrice où se trouve la commune choisie dans « Situer une commune ».
+	measure 'Zone commune repérée' =
+			VAR Code = [Commune repérée]
+			// Limites calculées sur les communes affichées, avant de se placer sur la commune choisie
+			VAR SeuilV = [Seuil volatilité zones]
+			VAR SeuilR = [Seuil rotation zones]
+			// Volatilité et rotation de la commune choisie
+			VAR V = CALCULATE([Volatilité prix], TREATAS({Code}, 'dwh dim_commune'[code_insee]))
+			VAR R = CALCULATE([Taux rotation %], TREATAS({Code}, 'dwh dim_commune'[code_insee]))
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(Code), "Choisis une commune",
+			        ISBLANK(V) || ISBLANK(R), "Données insuffisantes",
+			        V >= SeuilV && R <= SeuilR, "Zone fragile",
+			        V >= SeuilV, "Prix instables, marché actif",
+			        R <= SeuilR, "Prix stables, peu de ventes",
+			        "Zone sûre"
+			    )
+		displayFolder: 4. Risque des garanties
+		lineageTag: a0d05731-456f-495f-bb50-4bc4eb12e7f4
+
+	/// Phrase de synthèse en tête de la Fiche commune : prix, évolutions et garantie fragile de la commune choisie.
+	measure 'Synthèse commune' =
+			VAR Nom = SELECTEDVALUE('dwh dim_commune'[nom])
+			VAR TypeBien = SELECTEDVALUE('dwh dim_type_bien'[libelle], "tous biens")
+			VAR Periode = SELECTEDVALUE('dwh dim_semestre'[semestre], "toute la période")
+			VAR Prix = [Prix médian m²]
+			VAR EvN1 = [Évol prix N-1 %]
+			VAR EvPic = [Évol prix depuis pic %]
+			VAR Fragile = [Garantie fragile]
+			// Chaque morceau n'apparaît que si sa valeur existe (RG-10 : 10 ventes au moins)
+			VAR TPrix = IF(ISBLANK(Prix), "prix non calculé (moins de 10 ventes)", FORMAT(Prix, "#,0") & " €/m²")
+			VAR TN1 = IF(ISBLANK(EvN1), "", " · " & FORMAT(EvN1, "+0.0 %;-0.0 %;0.0 %") & " sur un an")
+			VAR TPic = IF(ISBLANK(EvPic), "", " · " & FORMAT(EvPic, "+0.0 %;-0.0 %;0.0 %") & " depuis le pic de 2022")
+			VAR TFr = IF(ISBLANK(Fragile), "", " · garantie fragile : " & LOWER(Fragile))
+			RETURN
+			    IF(ISBLANK(Nom), "Choisis une commune pour afficher sa synthèse",
+			       Nom & " (" & LOWER(TypeBien) & ", " & Periode & ") : " & TPrix & TN1 & TPic & TFr)
+		displayFolder: 6. Affichage des cartes
+		lineageTag: 4d444c4f-3400-4d03-9be4-45d7d134adc4
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6e376f64-cf46-4a61-961d-a496c79008f0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Mesures = calculated
+		mode: import
+		source = {1}
+

@@ -1,0 +1,72 @@
+table 'dwh dim_temps'
+	lineageTag: 8caf95bc-3de0-448a-9696-8d177e72c7af
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: fc2ebec8-2ad2-4103-a1dc-908aa837f327
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 8cc84f0a-d9eb-482e-8354-89b15bd2a03c
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: e66f0eb2-f31e-4c87-ad0c-2df1a1727c6f
+		summarizeBy: none
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = User
+
+	column mois
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ced5a1e-c3db-4c2c-8923-870226d29b22
+		summarizeBy: none
+		sourceColumn: mois
+
+		annotation SummarizationSetBy = User
+
+	column trimestre
+		dataType: string
+		lineageTag: 639f5411-43ea-46f9-a7e0-2b8cce1e6dcf
+		summarizeBy: none
+		sourceColumn: trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column semestre
+		dataType: string
+		lineageTag: 2cb20bf8-a8ca-49c6-900a-041fc35c6bce
+		summarizeBy: none
+		sourceColumn: semestre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dwh dim_temps' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "observatoire_dvf"),
+				    dwh_dim_temps = Source{[Schema="dwh",Item="dim_temps"]}[Data]
+				in
+				    dwh_dim_temps
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

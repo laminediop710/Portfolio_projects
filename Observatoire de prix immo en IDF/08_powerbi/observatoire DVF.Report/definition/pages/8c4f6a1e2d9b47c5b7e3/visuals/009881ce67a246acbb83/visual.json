@@ -1,0 +1,86 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "009881ce67a246acbb83",
+  "position": {
+    "x": 1304,
+    "y": 248,
+    "z": 1000,
+    "height": 772,
+    "width": 586,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "funnel",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dwh qualite_rejets"
+                    }
+                  },
+                  "Property": "regle"
+                }
+              },
+              "queryRef": "dwh qualite_rejets.regle",
+              "nativeQueryRef": "regle",
+              "displayName": "Règle",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dwh qualite_rejets"
+                        }
+                      },
+                      "Property": "mutations_rejetees"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(dwh qualite_rejets.mutations_rejetees)",
+              "nativeQueryRef": "Somme de mutations_rejetees",
+              "displayName": "Mutations rejetées"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Mutations rejetées par règle de gestion'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "observatoire DVF"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "539a8540-57f7-41ad-bae2-cae693460ad3"
+  }
+}
